@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="description" content="Gute Nachrichten aus Berlin: Geschichten der Hoffnung, der Begegnung und des Neuanfangs in jeder Nachbarschaft." />
+    <title data-i18n="page.map">Karte erkunden | Berlin Media</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Berlin Media">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>berlin<span class="brand-light">media</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <a href="index.html" aria-current="page" data-i18n="nav.map">Karte erkunden</a>
+        <a href="../stories/index.html" data-i18n="nav.stories">Geschichten</a>
+        <a href="../about/index.html" data-i18n="nav.about">Über uns</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="Sprachumschalter">
+          <button class="lang-btn is-active" type="button" data-lang="de">DE</button>
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+        </div>
+        <button class="button button-dark header-cta" data-open-form data-i18n="header.cta">Erzähl deine Geschichte <span aria-hidden="true">↗</span></button>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </header>
+
+    <main id="top">
+      <section class="map-section section-wrap" id="map">
+        <header class="page-intro">
+          <h1 data-i18n="nav.map">Karte erkunden</h1>
+          <p data-i18n="map.intro">Wähle einen Punkt auf der Karte, um die Geschichte zu lesen, die dort begonnen hat. Wähle einen Bezirk, um Geschichten aus seinen Nachbarschaften zu finden.</p>
+        </header>
+        <p class="map-library"><a href="../stories/index.html" id="map-library" data-i18n="map.library">Geschichten ansehen</a></p>
+        <div class="map-layout">
+          <div class="map-card">
+            <div class="map-toolbar"><div class="map-label"><span class="map-live-dot"></span> <span data-i18n="map.label">BERLINER GESCHICHTENKARTE</span> <span class="map-divider">/</span> <span id="map-count">10 GESCHICHTEN</span></div><button class="map-reset" id="reset-map" aria-label="Alle Geschichten anzeigen"><span data-i18n="map.resetLabel">Ganz Berlin</span> ↗</button></div>
+            <div class="map-canvas">
+              <div class="map-water water-one"></div><div class="map-water water-two"></div>
+              <svg class="district-map" viewBox="0 0 700 560" role="img" aria-label="Illustrated map of Berlin's 12 boroughs. Select a Bezirk to see its stories.">
+                <g class="district-shapes">
+                  <path class="district" data-bezirk="Mitte" role="button" tabindex="0" aria-label="Explore Mitte" d="M279 182 330 157 354 168 402 236 366 282 307 274 269 250Z" />
+                  <path class="district" data-bezirk="Friedrichshain-Kreuzberg" role="button" tabindex="0" aria-label="Explore Friedrichshain-Kreuzberg" d="M366 282 402 236 423 275 480 299 458 349 415 367 365 341Z" />
+                  <path class="district" data-bezirk="Pankow" role="button" tabindex="0" aria-label="Explore Pankow" d="M343 75 420 52 476 102 471 166 431 202 354 168 330 120Z" />
+                  <path class="district" data-bezirk="Charlottenburg-Wilmersdorf" role="button" tabindex="0" aria-label="Explore Charlottenburg-Wilmersdorf" d="M169 174 232 150 279 182 269 250 224 283 165 236Z" />
+                  <path class="district" data-bezirk="Spandau" role="button" tabindex="0" aria-label="Explore Spandau" d="M54 177 113 141 169 174 165 236 130 282 65 276Z" />
+                  <path class="district" data-bezirk="Steglitz-Zehlendorf" role="button" tabindex="0" aria-label="Explore Steglitz-Zehlendorf" d="M115 282 165 236 224 283 248 335 224 386 162 408 105 366 82 320Z" />
+                  <path class="district" data-bezirk="Tempelhof-Schöneberg" role="button" tabindex="0" aria-label="Explore Tempelhof-Schöneberg" d="M224 283 269 250 307 274 365 341 331 389 272 405 224 386 248 335Z" />
+                  <path class="district" data-bezirk="Neukölln" role="button" tabindex="0" aria-label="Explore Neukölln" d="M331 389 365 341 415 367 439 419 405 466 345 454 272 405Z" />
+                  <path class="district" data-bezirk="Treptow-Köpenick" role="button" tabindex="0" aria-label="Explore Treptow-Köpenick" d="M458 349 480 299 535 266 571 333 564 408 512 467 439 419 415 367Z" />
+                  <path class="district" data-bezirk="Marzahn-Hellersdorf" role="button" tabindex="0" aria-label="Explore Marzahn-Hellersdorf" d="M532 190 607 178 641 227 625 307 571 333 535 266Z" />
+                  <path class="district" data-bezirk="Lichtenberg" role="button" tabindex="0" aria-label="Explore Lichtenberg" d="M431 202 471 166 532 190 535 266 480 299 423 275 402 236Z" />
+                  <path class="district" data-bezirk="Reinickendorf" role="button" tabindex="0" aria-label="Explore Reinickendorf" d="M245 45 320 55 343 107 330 157 279 182 231 150 218 102Z" />
+                </g>
+                <g class="district-names" aria-hidden="true">
+                  <text x="320" y="222">MITTE</text><text x="405" y="310"><tspan x="405">FRIEDRICHSHAIN-</tspan><tspan x="405" dy="9">KREUZBERG</tspan></text>
+                  <text x="400" y="125">PANKOW</text><text x="215" y="208"><tspan x="215">CHARLOTTENBURG-</tspan><tspan x="215" dy="9">WILMERSDORF</tspan></text>
+                  <text x="108" y="213">SPANDAU</text><text x="165" y="327"><tspan x="165">STEGLITZ-</tspan><tspan x="165" dy="9">ZEHLENDORF</tspan></text>
+                  <text x="284" y="343"><tspan x="284">TEMPELHOF-</tspan><tspan x="284" dy="9">SCHÖNEBERG</tspan></text><text x="357" y="417">NEUKÖLLN</text>
+                  <text x="505" y="386"><tspan x="505">TREPTOW-</tspan><tspan x="505" dy="9">KÖPENICK</tspan></text><text x="586" y="244"><tspan x="586">MARZAHN-</tspan><tspan x="586" dy="9">HELLERSDORF</tspan></text>
+                  <text x="472" y="238">LICHTENBERG</text><text x="280" y="108">REINICKENDORF</text>
+                </g>
+                <g class="map-roads" aria-hidden="true"><path d="M81 271 176 239 254 249 320 274 400 253 487 197M178 122 251 198 307 265 365 322 417 398M284 98 313 189 337 274 340 377 390 474M115 316 221 321 303 351 382 377 458 354" /></g>
+                <g class="map-pins" id="map-pins"></g>
+              </svg>
+              <div class="map-compass" aria-hidden="true"><span>N</span><i>↑</i></div>
+              <div class="map-key"><span class="key-stone"></span> STEPPING STONES <span class="key-count" id="key-count">10</span></div>
+            </div>
+              <div class="map-footer"><span data-i18n="map.footerLeft">Illustrierte Nachbarschaftskarte · nicht maßstabsgerecht</span><span data-i18n="map.footerRight">Wähle einen Bereich <b>→</b></span></div>
+          </div>
+          <aside class="story-feature" aria-live="polite">
+            <div class="feature-topline"><span class="feature-label">GESCHICHTE AUS <span id="feature-ortsteil">MOABIT</span> · <span id="feature-bezirk">MITTE</span></span><span class="feature-index" id="feature-index">01 / 10</span></div>
+            <div class="feature-quote-mark" aria-hidden="true">“</div>
+            <h3 id="feature-title">Beispieltitel</h3>
+            <p class="feature-excerpt" id="feature-excerpt">Beispieltext nur zur Anzeige und zum Testen. Ersetze diesen Platzhalter vor dem Veröffentlichen.</p>
+            <div class="feature-person"><div class="avatar" id="feature-avatar">B</div><div><strong id="feature-author">Beispielperson</strong><span id="feature-location">Beispielviertel · Beispiel-Lesezeit</span></div><span class="feature-arrow" aria-hidden="true">↗</span></div>
+            <button class="feature-link" id="read-feature">Diese Geschichte lesen <span aria-hidden="true">→</span></button>
+            <a class="feature-journal" id="feature-journal" hidden data-i18n="journal.follow">Im Journal weiterlesen</a>
+            <div class="feature-foot"><span><i></i> EIN STEPPING STONE DER HOFFNUNG</span><span id="feature-number">01</span></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><a class="brand footer-brand" href="../index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>berlin<span class="brand-light">media</span></span></a><p data-i18n="footer.tagline">Teile die guten Nachrichten. Erzähle eine bessere Geschichte.</p><span data-i18n="footer.credit">ERSTELLT MIT HOFFNUNG IN BERLIN <b>✳</b> © 2026</span></footer>
+
+    <dialog class="story-dialog" id="story-dialog" aria-labelledby="dialog-title"><form method="dialog" class="dialog-dismiss"><button class="dialog-close" aria-label="Schließen">×</button></form><div class="dialog-content" id="dialog-content"></div></dialog>
+    <dialog class="form-dialog" id="form-dialog" aria-labelledby="form-title"><form method="dialog" class="dialog-dismiss"><button class="dialog-close" aria-label="Schließen">×</button></form><div class="form-content"><div class="eyebrow"><span class="eyebrow-dot"></span> DEINEN STEPPING STONE HINZUFÜGEN</div><h2 id="form-title">Hoffnung hat eine Geschichte.<br /><em>Erzähl uns deine.</em></h2><p>Dieses Formular dient nur der Demo-Anzeige und dem Testen. Ersetze Beispieltexte vor der Veröffentlichung durch echte Inhalte.</p><form id="story-form"><label>Dein Name<input name="author" required maxlength="48" placeholder="z. B. Beispielname" /></label><label>Nachbarschaft<select name="ortsteil" required><option value="" disabled selected>Wähle eine Nachbarschaft</option></select></label><label>Geschichtstitel<input name="title" required maxlength="80" placeholder="Beispieltitel" /></label><label>Deine Geschichte<textarea name="body" required minlength="30" maxlength="900" rows="5" placeholder="Beispieltext nur zur Anzeige und zum Testen..."></textarea></label><button class="button button-green form-submit" type="submit">Meinen Stepping Stone platzieren <span aria-hidden="true">→</span></button><p class="form-status" id="form-status" role="status"></p></form></div></dialog>
+    <script src="../stories/berlin-locations.js" defer></script>
+    <script src="../stories/mitte/stories.js" defer></script>
+    <script src="../stories/friedrichshain-kreuzberg/stories.js" defer></script>
+    <script src="../stories/pankow/stories.js" defer></script>
+    <script src="../stories/charlottenburg-wilmersdorf/stories.js" defer></script>
+    <script src="../stories/spandau/stories.js" defer></script>
+    <script src="../stories/steglitz-zehlendorf/stories.js" defer></script>
+    <script src="../stories/tempelhof-schoeneberg/stories.js" defer></script>
+    <script src="../stories/neukoelln/stories.js" defer></script>
+    <script src="../stories/treptow-koepenick/stories.js" defer></script>
+    <script src="../stories/marzahn-hellersdorf/stories.js" defer></script>
+    <script src="../stories/lichtenberg/stories.js" defer></script>
+    <script src="../stories/reinickendorf/stories.js" defer></script>
+    <script src="../about/how-it-started/entries.js" defer></script>
+    <script src="../app.js" defer></script>
+  </body>
+</html>

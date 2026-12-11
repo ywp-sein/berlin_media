@@ -20,9 +20,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Assemble static site
         run: |
-          mkdir -p _site/stories
+          mkdir -p _site
           cp index.html app.js styles.css _site/
-          cp -R stories/. _site/stories/
+          cp -R map stories about _site/
           touch _site/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

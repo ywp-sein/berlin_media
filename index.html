@@ -13,14 +13,14 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Berlin Media home">
+      <a class="brand" href="index.html" aria-current="page" aria-label="Berlin Media">
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
         <span>berlin<span class="brand-light">media</span></span>
       </a>
       <nav class="main-nav" aria-label="Hauptnavigation">
-        <a href="#map" data-i18n="nav.map">Karte erkunden</a>
-        <a href="#stories" data-i18n="nav.stories">Geschichten</a>
-        <a href="#about" data-i18n="nav.about">Unser Ziel</a>
+        <a href="map/index.html" data-i18n="nav.map">Karte erkunden</a>
+        <a href="stories/index.html" data-i18n="nav.stories">Geschichten</a>
+        <a href="about/index.html" data-i18n="nav.about">Über uns</a>
       </nav>
       <div class="header-actions">
         <div class="lang-switch" aria-label="Sprachumschalter">
@@ -40,7 +40,7 @@
           <p class="hero-intro" data-i18n="hero.intro">Jede Nachbarschaft trägt eine Geschichte der Hoffnung in sich. Entdecke die kleinen Zeichen, die uns daran erinnern, dass Gutes auch in unserer Stadt entsteht.</p>
           <div class="hero-actions">
             <a class="button button-green" href="#map" data-i18n="hero.ctaPrimary">Karte erkunden <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#about" data-i18n="hero.ctaSecondary">Warum Stepping Stones? <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#stepping-stones" data-i18n="hero.steppingStones">Warum Stepping Stones? <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-note"><span class="note-icon" aria-hidden="true">✳</span><span data-i18n="hero.note">Geschichten, die Raum für Hoffnung schaffen,<br />nachbarschaft für Nachbarschaft.</span></div>
         </div>
@@ -76,10 +76,11 @@
       </section>
 
       <section class="map-section section-wrap" id="map">
-        <div class="section-heading">
-          <div><div class="eyebrow" data-i18n="map.eyebrow"><span class="eyebrow-dot"></span> FINDE EINE GESCHICHTE IN DEINER NÄHE</div><h2 data-i18n="map.heading">Hoffnung hat eine Adresse.</h2></div>
-          <p data-i18n="map.text">Jeder Pin ist ein Stepping Stone – ein Moment in einer größeren Geschichte der Hoffnung. Folge der Spur von Nachbarschaft zu Nachbarschaft und entdecke, was hier geschieht.</p>
-        </div>
+        <header class="page-intro">
+          <h2 data-i18n="nav.map">Karte erkunden</h2>
+          <p data-i18n="map.intro">Wähle einen Punkt auf der Karte, um die Geschichte zu lesen, die dort begonnen hat. Wähle einen Bezirk, um Geschichten aus seinen Nachbarschaften zu finden.</p>
+        </header>
+        <p class="map-library"><a href="stories/index.html" id="map-library" data-i18n="map.library">Geschichten ansehen</a></p>
         <div class="map-layout">
           <div class="map-card">
             <div class="map-toolbar"><div class="map-label"><span class="map-live-dot"></span> <span data-i18n="map.label">BERLINER GESCHICHTENKARTE</span> <span class="map-divider">/</span> <span id="map-count">10 GESCHICHTEN</span></div><button class="map-reset" id="reset-map" aria-label="Alle Geschichten anzeigen"><span data-i18n="map.resetLabel">Ganz Berlin</span> ↗</button></div>
@@ -123,34 +124,26 @@
             <p class="feature-excerpt" id="feature-excerpt">Beispieltext nur zur Anzeige und zum Testen. Ersetze diesen Platzhalter vor dem Veröffentlichen.</p>
             <div class="feature-person"><div class="avatar" id="feature-avatar">B</div><div><strong id="feature-author">Beispielperson</strong><span id="feature-location">Beispielviertel · Beispiel-Lesezeit</span></div><span class="feature-arrow" aria-hidden="true">↗</span></div>
             <button class="feature-link" id="read-feature">Diese Geschichte lesen <span aria-hidden="true">→</span></button>
+            <a class="feature-journal" id="feature-journal" hidden data-i18n="journal.follow">Im Journal weiterlesen</a>
             <div class="feature-foot"><span><i></i> EIN STEPPING STONE DER HOFFNUNG</span><span id="feature-number">01</span></div>
           </aside>
         </div>
       </section>
 
-      <section class="stories-section section-wrap" id="stories">
-        <div class="stories-heading">
-          <div><div class="eyebrow" data-i18n="stories.eyebrow"><span class="eyebrow-dot"></span> DIE GESCHICHTEN, DIE WIR TRAGEN</div><h2 data-i18n="stories.heading">Kleine Momente.<br /><em>Lange Wege.</em></h2></div>
-          <div class="stories-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="story-search" placeholder="Geschichte suchen..." aria-label="Geschichte suchen" /></label><select id="ortsteil-filter" aria-label="Geschichten nach Nachbarschaft filtern"><option value="all" data-i18n="stories.filterAll">Alle Nachbarschaften</option></select></div>
-        </div>
-        <p class="sample-note" data-i18n="stories.sampleNote">Beispielgeschichten nur zur Anzeige und zum Testen. Ersetze sie vor der Veröffentlichung durch freigegebene Inhalte.</p>
-        <div class="story-grid" id="story-grid"></div>
-        <div class="stories-bottom"><span id="stories-summary" data-i18n="stories.summary">6 von 10 Geschichten werden angezeigt</span><button class="text-link" id="show-more" data-i18n="stories.showMore">Alle Geschichten ansehen <span aria-hidden="true">→</span></button></div>
-      </section>
-
-      <section class="about-section" id="about">
+      <section class="about-section" id="stepping-stones">
         <div class="about-inner section-wrap">
           <div class="about-art" aria-hidden="true"><span class="about-sun"></span><div class="stone stone-large">✳</div><div class="stone stone-small"></div><div class="about-path"></div><span class="about-note" data-i18n="about.note">ein Schritt<br />nach dem anderen</span></div>
-          <div class="about-copy"><div class="eyebrow eyebrow-light" data-i18n="about.eyebrow"><span class="eyebrow-dot"></span> WARUM STEPPING STONES?</div><h2 data-i18n="about.heading">Eine Geschichte ist nie<br />nur ein <em>einzelner Moment.</em></h2><p data-i18n="about.p1">Vor Jahrzehnten wurden in Deutschland Stolpersteine verlegt, um uns zu erinnern – damit Geschichten aus der Vergangenheit auch in der Gegenwart weiterleben.</p><p data-i18n="about.p2">Heute wollen wir in unserer Stadt Stepping Stones der Hoffnung setzen. Jeder einzelne zeigt den Weg einer größeren Geschichte: eine Spur aus Begegnungen, Orten, Menschen und Generationen.</p><p data-i18n="about.p3">Zusammengenommen erinnern diese Geschichten daran: Gott spricht noch. Gott ist noch am Werk. Gott ist noch hier. Sie helfen uns, seine Gegenwart zu erkennen, Hoffnung für heute zu finden und den nächsten Schritt zu gehen.</p><a class="button button-cream" href="#stories" data-i18n="about.cta">Durch die Geschichten gehen <span aria-hidden="true">→</span></a></div>
+          <div class="about-copy"><div class="eyebrow eyebrow-light" data-i18n="about.eyebrow"><span class="eyebrow-dot"></span> WARUM STEPPING STONES?</div><h2 data-i18n="about.heading">Eine Geschichte ist nie<br />nur ein <em>einzelner Moment.</em></h2><p data-i18n="about.p1">Vor Jahrzehnten wurden in Deutschland Stolpersteine verlegt, um uns zu erinnern – damit Geschichten aus der Vergangenheit auch in der Gegenwart weiterleben.</p><p data-i18n="about.p2">Heute wollen wir in unserer Stadt Stepping Stones der Hoffnung setzen. Jeder einzelne zeigt den Weg einer größeren Geschichte: eine Spur aus Begegnungen, Orten, Menschen und Generationen.</p><p data-i18n="about.p3">Zusammengenommen erinnern diese Geschichten daran: Gott spricht noch. Gott ist noch am Werk. Gott ist noch hier. Sie helfen uns, seine Gegenwart zu erkennen, Hoffnung für heute zu finden und den nächsten Schritt zu gehen.</p><a class="button button-cream" href="stories/index.html" data-i18n="about.cta">Durch die Geschichten gehen <span aria-hidden="true">→</span></a></div>
         </div>
       </section>
 
       <section class="invite-section section-wrap">
         <div class="invite-icon" aria-hidden="true">✳</div><div><span class="eyebrow" data-i18n="invite.eyebrow">DEINE GESCHICHTE GEHÖRT HIER HER</span><h2 data-i18n="invite.heading">Wie hat Hoffnung<br />auf deiner Straße ausgesehen?</h2></div><button class="button button-dark" data-open-form data-i18n="invite.cta">Stepping Stone setzen <span aria-hidden="true">↗</span></button>
       </section>
+
     </main>
 
-    <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>berlin<span class="brand-light">media</span></span></a><p data-i18n="footer.tagline">Teile die guten Nachrichten. Erzähle eine bessere Geschichte.</p><span data-i18n="footer.credit">ERSTELLT MIT HOFFNUNG IN BERLIN <b>✳</b> © 2026</span></footer>
+    <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>berlin<span class="brand-light">media</span></span></a><p data-i18n="footer.tagline">Teile die guten Nachrichten. Erzähle eine bessere Geschichte.</p><span data-i18n="footer.credit">ERSTELLT MIT HOFFNUNG IN BERLIN <b>✳</b> © 2026</span></footer>
 
     <dialog class="story-dialog" id="story-dialog" aria-labelledby="dialog-title"><form method="dialog" class="dialog-dismiss"><button class="dialog-close" aria-label="Schließen">×</button></form><div class="dialog-content" id="dialog-content"></div></dialog>
     <dialog class="form-dialog" id="form-dialog" aria-labelledby="form-title"><form method="dialog" class="dialog-dismiss"><button class="dialog-close" aria-label="Schließen">×</button></form><div class="form-content"><div class="eyebrow"><span class="eyebrow-dot"></span> DEINEN STEPPING STONE HINZUFÜGEN</div><h2 id="form-title">Hoffnung hat eine Geschichte.<br /><em>Erzähl uns deine.</em></h2><p>Dieses Formular dient nur der Demo-Anzeige und dem Testen. Ersetze Beispieltexte vor der Veröffentlichung durch echte Inhalte.</p><form id="story-form"><label>Dein Name<input name="author" required maxlength="48" placeholder="z. B. Beispielname" /></label><label>Nachbarschaft<select name="ortsteil" required><option value="" disabled selected>Wähle eine Nachbarschaft</option></select></label><label>Geschichtstitel<input name="title" required maxlength="80" placeholder="Beispieltitel" /></label><label>Deine Geschichte<textarea name="body" required minlength="30" maxlength="900" rows="5" placeholder="Beispieltext nur zur Anzeige und zum Testen..."></textarea></label><button class="button button-green form-submit" type="submit">Meinen Stepping Stone platzieren <span aria-hidden="true">→</span></button><p class="form-status" id="form-status" role="status"></p></form></div></dialog>
@@ -167,6 +160,7 @@
     <script src="stories/marzahn-hellersdorf/stories.js" defer></script>
     <script src="stories/lichtenberg/stories.js" defer></script>
     <script src="stories/reinickendorf/stories.js" defer></script>
+    <script src="about/how-it-started/entries.js" defer></script>
     <script src="app.js" defer></script>
   </body>
 </html>

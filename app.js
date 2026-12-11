@@ -1,26 +1,46 @@
+const siteRoot = new URL('.', document.currentScript.src);
 const bezirke = window.BERLIN_BEZIRKE || [];
 const initialStories = window.BERLIN_STORIES || [];
 const translations = {
   de: {
+    'map.intro': 'Wähle einen Punkt auf der Karte, um die Geschichte zu lesen, die dort begonnen hat. Wähle einen Bezirk, um Geschichten aus seinen Nachbarschaften zu finden.',
+    'stories.intro': 'Hier sammeln wir Berliner Geschichten von Hoffnung, Begegnung und Neuanfang. Suche nach einer Geschichte oder wähle eine Nachbarschaft, um zu erfahren, was Menschen dort erlebt haben.',
+    'about.intro': 'Berlin Media sammelt Geschichten von Hoffnung, Begegnung und Neuanfang aus Berliner Nachbarschaften. Uns interessiert, wie Menschen Gottes Wirken im Alltag wahrnehmen und welche Geschichten sie darüber erzählen.',
+    'page.map': 'Karte erkunden | Berlin Media',
+    'page.stories': 'Geschichten | Berlin Media',
+    'page.journal': 'Wie alles begann | Berlin Media',
+    'page.about': 'Über uns | Berlin Media',
+    'map.library': 'Geschichten ansehen',
+    'stories.clearDistrict': 'Alle Bezirke anzeigen',
+    'map.libraryDistrict': 'Geschichten aus {bezirk} ansehen',
+    'map.countSingle': '{count} GESCHICHTE',
+    'map.countMany': '{count} GESCHICHTEN',
+    'nav.journal': 'Wie alles begann',
+    'journal.intro': 'Jeder Punkt auf der Karte ist Teil einer Geschichte, die weitergeht. Hier halte ich fest, warum ich Berlin Media begonnen habe und wie Gott mich auf diesem Weg führt.',
+    'journal.testimony': 'Mein Zeugnis',
+    'journal.column': 'Unterwegs in Berlin',
+    'journal.testimonyEmpty': 'Hier erzähle ich bald, wie alles angefangen hat.',
+    'journal.entriesEmpty': 'Die ersten Einträge folgen.',
+    'journal.follow': 'Im Journal weiterlesen',
+    'journal.map': 'Auf der Karte ansehen',
+    'journal.next': 'Nächster Eintrag zu diesem Ort',
     'nav.map': 'Karte erkunden',
     'nav.stories': 'Geschichten',
-    'nav.about': 'Unser Ziel',
+    'nav.about': 'Über uns',
+    'about.people': 'Menschen',
+    'about.yuanWeiQuote': '„Solange wir mit Gott unterwegs sind, gibt es immer wieder Zeugnisse zu teilen.“',
+    'about.peopleSubtitle': 'Es beginnt mit einer Geschichte – offen für weitere.',
     'header.cta': 'Erzähl uns deine Geschichte',
     'hero.eyebrow': 'GESCHICHTEN DER HOFFNUNG, VERWURZELT IN BERLIN',
     'hero.title': 'Gute Nachrichten<br />passieren <em>hier.</em>',
     'hero.intro': 'Jede Nachbarschaft trägt eine Geschichte der Hoffnung in sich. Entdecke die kleinen Zeichen, die uns daran erinnern, dass Gutes auch in unserer Stadt entsteht.',
     'hero.ctaPrimary': 'Karte erkunden',
-    'hero.ctaSecondary': 'Warum Stepping Stones?',
+    'hero.steppingStones': 'Warum Stepping Stones?',
     'hero.note': 'Geschichten, die Raum für Hoffnung schaffen,<br />Nachbarschaft für Nachbarschaft.',
-    'map.eyebrow': 'FINDE EINE GESCHICHTE IN DEINER NÄHE',
-    'map.heading': 'Hoffnung hat eine Adresse.',
-    'map.text': 'Jeder Pin ist ein Stepping Stone – ein Moment in einer größeren Geschichte der Hoffnung. Folge der Spur von Nachbarschaft zu Nachbarschaft und entdecke, was hier geschieht.',
     'map.label': 'BERLINER GESCHICHTENKARTE',
     'map.resetLabel': 'Ganz Berlin',
     'map.footerLeft': 'Illustrierte Nachbarschaftskarte · nicht maßstabsgerecht',
     'map.footerRight': 'Wähle einen Bereich',
-    'stories.eyebrow': 'DIE GESCHICHTEN, DIE WIR TRAGEN',
-    'stories.heading': 'Kleine Momente.<br /><em>Lange Wege.</em>',
     'stories.filterAll': 'Alle Nachbarschaften',
     'stories.sampleNote': 'Beispielgeschichten nur zur Anzeige und zum Testen. Ersetze sie vor der Veröffentlichung durch freigegebene Inhalte.',
     'stories.summaryNone': 'Keine Geschichten zum Anzeigen',
@@ -51,25 +71,44 @@ const translations = {
     'footer.credit': 'ERSTELLT MIT HOFFNUNG IN BERLIN <b>✳</b> © 2026'
   },
   en: {
+    'map.intro': 'Choose a pin to read the story that began there. Select a borough to find stories from its neighborhoods.',
+    'stories.intro': 'We gather stories of hope, connection, and new beginnings across Berlin. Search for a story or choose a neighborhood to read what people have experienced there.',
+    'about.intro': 'Berlin Media gathers stories of hope, connection, and new beginnings from neighborhoods across the city. We’re interested in how people see God at work in everyday life and the stories they tell about it.',
+    'page.map': 'Explore the map | Berlin Media',
+    'page.stories': 'Stories | Berlin Media',
+    'page.journal': 'How It Started | Berlin Media',
+    'page.about': 'About Us | Berlin Media',
+    'map.library': 'Browse stories',
+    'stories.clearDistrict': 'Show all boroughs',
+    'map.libraryDistrict': 'Browse stories from {bezirk}',
+    'map.countSingle': '{count} STORY',
+    'map.countMany': '{count} STORIES',
+    'nav.journal': 'How It Started',
+    'journal.intro': 'Each point on the map is part of an ongoing story. This is where I write about why I started Berlin Media and how God is leading me along the way.',
+    'journal.testimony': 'My testimony',
+    'journal.column': 'Along the way in Berlin',
+    'journal.testimonyEmpty': 'I’ll share how it all began here soon.',
+    'journal.entriesEmpty': 'The first entries are coming soon.',
+    'journal.follow': 'Continue in the journal',
+    'journal.map': 'Find it on the map',
+    'journal.next': 'Next entry for this place',
     'nav.map': 'Explore the map',
     'nav.stories': 'Stories',
-    'nav.about': 'Our heart',
+    'nav.about': 'About Us',
+    'about.people': 'People',
+    'about.yuanWeiQuote': '“As long as we walk with God, there will always be testimonies to share.”',
+    'about.peopleSubtitle': 'Beginning with one story, open for more.',
     'header.cta': 'Share your story',
     'hero.eyebrow': 'STORIES OF HOPE, ROOTED IN BERLIN',
     'hero.title': 'Good news is<br />happening <em>here.</em>',
     'hero.intro': 'Every neighborhood holds a story of grace. Find the small signs of hope that remind us God is still at work in our city.',
     'hero.ctaPrimary': 'Explore the map',
-    'hero.ctaSecondary': 'Why stepping stones?',
+    'hero.steppingStones': 'Why Stepping Stones?',
     'hero.note': 'Stories that make room for hope,<br />one neighborhood at a time.',
-    'map.eyebrow': 'FIND A STORY NEAR YOU',
-    'map.heading': 'Hope has an address.',
-    'map.text': 'Every pin is a stepping stone—a moment in a bigger story of grace. Follow the trail from neighborhood to neighborhood and discover what God is doing here.',
     'map.label': 'BERLIN STORY MAP',
     'map.resetLabel': 'All Berlin',
     'map.footerLeft': 'Illustrated neighborhood map · not to scale',
     'map.footerRight': 'Choose an area',
-    'stories.eyebrow': 'THE STORIES WE CARRY',
-    'stories.heading': 'Small moments.<br /><em>Long journeys.</em>',
     'stories.filterAll': 'All neighborhoods',
     'stories.sampleNote': 'The stories shown are illustrative starter examples. Replace them with community-submitted testimonies before publishing.',
     'stories.summaryNone': 'No stories to display',
@@ -135,10 +174,18 @@ const searchInput = document.querySelector('#story-search');
 const mapPins = document.querySelector('#map-pins');
 const languageButtons = document.querySelectorAll('.lang-btn');
 let activeLanguage = 'de';
+try {
+  if (localStorage.getItem('berlin-media-language') === 'en') activeLanguage = 'en';
+} catch {
+  // The language switch still works when browser storage is unavailable.
+}
+const pageParams = new URLSearchParams(location.search);
+const journalEntries = document.querySelector('#journal-entries');
+const mapLibrary = document.querySelector('#map-library');
 let stories = loadStories();
-let activeStoryId = stories[0]?.id;
+let activeStoryId = stories.find((story) => story.id === pageParams.get('story'))?.id || stories[0]?.id;
 let showAllStories = false;
-let activeBezirkFilter = 'all';
+let activeBezirkFilter = bezirke.find((bezirk) => bezirk.name === pageParams.get('bezirk'))?.name || 'all';
 
 function normalizeStory(story) {
   if (story.bezirk && story.ortsteil) return story;
@@ -194,19 +241,65 @@ function applyLanguage(lang) {
     element.innerHTML = text;
   });
 
-  const searchPlaceholder = lang === 'de' ? 'Geschichte suchen...' : 'Search for a story...';
-  searchInput.placeholder = searchPlaceholder;
-  searchInput.setAttribute('aria-label', lang === 'de' ? 'Geschichte suchen' : 'Search for a story');
-  filter.setAttribute('aria-label', lang === 'de' ? 'Geschichten nach Nachbarschaft filtern' : 'Filter stories by neighborhood');
+  document.querySelectorAll('[data-member-language]').forEach((bio) => {
+    bio.hidden = bio.dataset.memberLanguage !== lang;
+  });
+
+  if (searchInput) {
+    const searchLabel = lang === 'de' ? 'Geschichte suchen' : 'Search for a story';
+    searchInput.placeholder = `${searchLabel}...`;
+    searchInput.setAttribute('aria-label', searchLabel);
+    filter.setAttribute('aria-label', lang === 'de' ? 'Geschichten nach Nachbarschaft filtern' : 'Filter stories by neighborhood');
+    renderStories();
+  }
+  if (mapLibrary) {
+    updateMapLibrary();
+    renderMapPins();
+  }
+  if (journalEntries) renderJournal();
 
   languageButtons.forEach((button) => {
     const isActive = button.dataset.lang === lang;
     button.classList.toggle('is-active', isActive);
     button.setAttribute('aria-pressed', String(isActive));
   });
+}
 
-  const showMoreText = showAllStories ? t('stories.showMoreHide') : t('stories.showMoreShow');
-  document.querySelector('#show-more').innerHTML = `${showMoreText} <span aria-hidden="true">${showAllStories ? '↑' : '→'}</span>`;
+function updateMapLibrary() {
+  const hasDistrict = activeBezirkFilter !== 'all';
+  const storiesUrl = new URL('stories/index.html', siteRoot);
+  if (hasDistrict) storiesUrl.searchParams.set('bezirk', activeBezirkFilter);
+  mapLibrary.href = storiesUrl.href;
+  mapLibrary.textContent = hasDistrict ? t('map.libraryDistrict', { bezirk: activeBezirkFilter }) : t('map.library');
+}
+
+function renderJournal() {
+  const testimonyLanguage = journal.testimony[activeLanguage].length
+    ? activeLanguage
+    : activeLanguage === 'de' ? 'en' : 'de';
+  const testimony = journal.testimony[testimonyLanguage];
+  document.querySelector('#testimony-body').innerHTML = testimony.length
+    ? `<div lang="${testimonyLanguage}">${testimony.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}</div>`
+    : `<p>${t('journal.testimonyEmpty')}</p>`;
+
+  const entries = [...journal.entries].sort((a, b) => a.date.localeCompare(b.date));
+  const dateFormat = new Intl.DateTimeFormat(activeLanguage, { dateStyle: 'long', timeZone: 'UTC' });
+  journalEntries.innerHTML = entries.length ? entries.map((entry, index) => {
+    const language = entry[activeLanguage] ? activeLanguage : activeLanguage === 'de' ? 'en' : 'de';
+    const { title, paragraphs } = entry[language];
+    const story = stories.find((item) => item.id === entry.storyId);
+    const next = story && entries.find((item, position) => position > index && item.storyId === story.id);
+    return `
+      <article class="journal-entry" id="journal-${escapeHtml(entry.id)}" tabindex="-1">
+        <time datetime="${escapeHtml(entry.date)}">${dateFormat.format(new Date(entry.date))}</time>
+        <div lang="${language}">
+          <h3>${escapeHtml(title)}</h3>
+          ${paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}
+        </div>
+        ${story ? `<a class="journal-map-link" href="${escapeHtml(new URL(`map/index.html?story=${encodeURIComponent(story.id)}`, siteRoot).href)}">${t('journal.map')} · ${escapeHtml(story.ortsteil)}</a>` : ''}
+        ${next ? `<a class="journal-map-link" href="#journal-${escapeHtml(next.id)}">${t('journal.next')}</a>` : ''}
+      </article>`;
+  }).join('') : `<p>${t('journal.entriesEmpty')}</p>`;
 }
 
 function initializeLocations() {
@@ -215,7 +308,7 @@ function initializeLocations() {
       const option = document.createElement('option');
       option.value = ortsteil;
       option.textContent = ortsteil;
-      filter.append(option);
+      filter?.append(option);
 
       const formOption = option.cloneNode(true);
       formOption.dataset.bezirk = bezirk.name;
@@ -231,6 +324,7 @@ function getInitial(name) {
 function renderStories() {
   const query = searchInput.value.trim().toLocaleLowerCase();
   const selectedOrtsteil = filter.value;
+  document.querySelector('#clear-district').hidden = activeBezirkFilter === 'all';
   const filtered = stories.filter((story) => {
     const ortsteilMatches = selectedOrtsteil === 'all' || story.ortsteil === selectedOrtsteil;
     const bezirkMatches = activeBezirkFilter === 'all' || story.bezirk === activeBezirkFilter;
@@ -274,7 +368,7 @@ function renderMapPins() {
       <circle class="pin-dot" cx="${x}" cy="${y}" r="6" />
     </g>`;
   }).join('');
-  document.querySelector('#map-count').textContent = `${stories.length} ${stories.length === 1 ? 'GESCHICHTE' : 'GESCHICHTEN'}`;
+  document.querySelector('#map-count').textContent = t(stories.length === 1 ? 'map.countSingle' : 'map.countMany', { count: stories.length });
   document.querySelector('#key-count').textContent = stories.length;
 }
 
@@ -283,8 +377,7 @@ function selectStory(id) {
   if (!story) return;
   if (activeBezirkFilter !== 'all' && activeBezirkFilter !== story.bezirk) {
     activeBezirkFilter = 'all';
-    filter.value = 'all';
-    renderStories();
+    updateMapLibrary();
   }
   activeStoryId = story.id;
   document.querySelector('#feature-ortsteil').textContent = story.ortsteil.toUpperCase();
@@ -301,6 +394,13 @@ function selectStory(id) {
   const readButton = document.querySelector('#read-feature');
   readButton.dataset.storyId = story.id;
   readButton.disabled = false;
+  const journalLink = document.querySelector('#feature-journal');
+  const firstEntry = [...journal.entries]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .find((entry) => entry.storyId === story.id);
+  journalLink.hidden = !firstEntry;
+  if (firstEntry) journalLink.href = new URL(`about/how-it-started/index.html#journal-${firstEntry.id}`, siteRoot).href;
+  else journalLink.removeAttribute('href');
 }
 
 function showEmptyBezirk(bezirkName) {
@@ -314,6 +414,7 @@ function showEmptyBezirk(bezirkName) {
   document.querySelector('#feature-location').textContent = t('story.emptyLocation');
   document.querySelector('#feature-number').textContent = '—';
   document.querySelector('#read-feature').disabled = true;
+  document.querySelector('#feature-journal').hidden = true;
 }
 
 function openStory(id) {
@@ -330,9 +431,7 @@ function openStory(id) {
 
 function chooseBezirk(bezirkName) {
   activeBezirkFilter = bezirkName;
-  filter.value = 'all';
-  showAllStories = false;
-  renderStories();
+  updateMapLibrary();
   document.querySelectorAll('.district').forEach((shape) => shape.classList.toggle('is-active', shape.dataset.bezirk === bezirkName));
   const firstStory = stories.find((story) => story.bezirk === bezirkName);
   if (firstStory) selectStory(firstStory.id);
@@ -360,79 +459,82 @@ function addStory(event) {
   saveStories();
   form.reset();
   document.querySelector('#form-status').textContent = t('form.status.added');
-  showAllStories = true;
-  filter.value = 'all';
-  activeBezirkFilter = 'all';
-  searchInput.value = '';
-  selectStory(story.id);
-  renderStories();
   window.setTimeout(() => {
     document.querySelector('#form-dialog').close();
     document.querySelector('#form-status').textContent = '';
-    document.querySelector('#map').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (mapPins) {
+      if (journalEntries) renderJournal();
+      selectStory(story.id);
+      document.querySelector('#map').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      location.href = new URL(`map/index.html?story=${encodeURIComponent(story.id)}`, siteRoot).href;
+    }
   }, 950);
 }
 
 initializeLocations();
 applyLanguage(activeLanguage);
-renderStories();
-selectStory(activeStoryId);
+if (mapPins) selectStory(activeStoryId);
 
 languageButtons.forEach((button) => {
-  button.addEventListener('click', () => applyLanguage(button.dataset.lang));
+  button.addEventListener('click', () => {
+    applyLanguage(button.dataset.lang);
+    try {
+      localStorage.setItem('berlin-media-language', activeLanguage);
+    } catch {
+      // The current page has already switched languages.
+    }
+  });
 });
 
 document.querySelectorAll('[data-open-form]').forEach((button) => button.addEventListener('click', () => document.querySelector('#form-dialog').showModal()));
 form.addEventListener('submit', addStory);
-document.querySelector('#read-feature').addEventListener('click', (event) => openStory(event.currentTarget.dataset.storyId));
-document.querySelector('#show-more').addEventListener('click', () => { showAllStories = !showAllStories; renderStories(); });
-searchInput.addEventListener('input', () => { showAllStories = false; renderStories(); });
-filter.addEventListener('change', () => {
-  activeBezirkFilter = 'all';
-  showAllStories = false;
-  renderStories();
-  document.querySelectorAll('.district').forEach((shape) => shape.classList.remove('is-active'));
-});
-document.querySelector('#reset-map').addEventListener('click', () => {
-  filter.value = 'all';
-  activeBezirkFilter = 'all';
-  searchInput.value = '';
-  showAllStories = false;
-  document.querySelectorAll('.district').forEach((shape) => shape.classList.remove('is-active'));
-  renderStories();
-  selectStory(stories[0]?.id);
-});
 
-storyGrid.addEventListener('click', (event) => {
-  const card = event.target.closest('[data-story-id]');
-  if (card) openStory(card.dataset.storyId);
-});
-storyGrid.addEventListener('keydown', (event) => {
-  if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-story-id]')) {
-    event.preventDefault();
-    openStory(event.target.dataset.storyId);
-  }
-});
-mapPins.addEventListener('click', (event) => {
-  const pin = event.target.closest('[data-story-id]');
-  if (pin) selectStory(pin.dataset.storyId);
-});
-mapPins.addEventListener('keydown', (event) => {
-  if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-story-id]')) {
-    event.preventDefault();
-    selectStory(event.target.dataset.storyId);
-  }
-});
-document.querySelector('.district-shapes').addEventListener('click', (event) => {
-  const shape = event.target.closest('[data-bezirk]');
-  if (shape) chooseBezirk(shape.dataset.bezirk);
-});
-document.querySelector('.district-shapes').addEventListener('keydown', (event) => {
-  if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-bezirk]')) {
-    event.preventDefault();
-    chooseBezirk(event.target.dataset.bezirk);
-  }
-});
+if (storyGrid) {
+  document.querySelector('#show-more').addEventListener('click', () => {
+    showAllStories = !showAllStories;
+    renderStories();
+  });
+  searchInput.addEventListener('input', () => {
+    showAllStories = false;
+    renderStories();
+  });
+  filter.addEventListener('change', () => {
+    activeBezirkFilter = 'all';
+    showAllStories = false;
+    renderStories();
+  });
+  bindSelection(storyGrid, '[data-story-id]', (card) => openStory(card.dataset.storyId));
+}
+
+if (mapPins) {
+  document.querySelector('#read-feature').addEventListener('click', (event) => openStory(event.currentTarget.dataset.storyId));
+  document.querySelector('#reset-map').addEventListener('click', () => {
+    activeBezirkFilter = 'all';
+    updateMapLibrary();
+    selectStory(stories[0]?.id);
+  });
+  bindSelection(mapPins, '[data-story-id]', (pin) => selectStory(pin.dataset.storyId));
+  bindSelection(document.querySelector('.district-shapes'), '[data-bezirk]', (district) => chooseBezirk(district.dataset.bezirk));
+}
+
+if (journalEntries && location.hash.startsWith('#journal-')) {
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+function bindSelection(container, selector, select) {
+  container.addEventListener('click', (event) => {
+    const item = event.target.closest(selector);
+    if (item) select(item);
+  });
+  container.addEventListener('keydown', (event) => {
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.matches(selector)) {
+      event.preventDefault();
+      select(event.target);
+    }
+  });
+}
+
 document.querySelector('#menu-toggle').addEventListener('click', (event) => {
   const button = event.currentTarget;
   const isOpen = button.getAttribute('aria-expanded') === 'true';

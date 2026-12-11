@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <meta name="description" content="Gute Nachrichten aus Berlin: Geschichten der Hoffnung, der Begegnung und des Neuanfangs in jeder Nachbarschaft." />
+    <title data-i18n="page.journal">Wie alles begann | Berlin Media</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="Berlin Media">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>berlin<span class="brand-light">media</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <a href="../../map/index.html" data-i18n="nav.map">Karte erkunden</a>
+        <a href="../../stories/index.html" data-i18n="nav.stories">Geschichten</a>
+        <a href="../index.html" data-i18n="nav.about">Über uns</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="Sprachumschalter">
+          <button class="lang-btn is-active" type="button" data-lang="de">DE</button>
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+        </div>
+        <button class="button button-dark header-cta" data-open-form data-i18n="header.cta">Erzähl deine Geschichte <span aria-hidden="true">↗</span></button>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </header>
+
+    <main id="top">
+      <section class="journal-section section-wrap" id="journal" aria-labelledby="journal-title">
+        <header class="page-intro">
+          <a class="about-origin-back" href="../index.html" data-i18n="nav.about">Über uns</a>
+          <h1 id="journal-title" data-i18n="nav.journal">Wie alles begann</h1>
+          <p data-i18n="journal.intro">Jeder Punkt auf der Karte ist Teil einer Geschichte, die weitergeht. Hier halte ich fest, warum ich Berlin Media begonnen habe und wie Gott mich auf diesem Weg führt.</p>
+        </header>
+        <div class="journal-layout">
+          <aside class="journal-testimony" id="testimony">
+            <h2 data-i18n="journal.testimony">Mein Zeugnis</h2>
+            <div id="testimony-body"></div>
+          </aside>
+          <div class="journal-column">
+            <h2 data-i18n="journal.column">Unterwegs in Berlin</h2>
+            <div id="journal-entries"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><a class="brand footer-brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>berlin<span class="brand-light">media</span></span></a><p data-i18n="footer.tagline">Teile die guten Nachrichten. Erzähle eine bessere Geschichte.</p><span data-i18n="footer.credit">ERSTELLT MIT HOFFNUNG IN BERLIN <b>✳</b> © 2026</span></footer>
+
+    <dialog class="form-dialog" id="form-dialog" aria-labelledby="form-title"><form method="dialog" class="dialog-dismiss"><button class="dialog-close" aria-label="Schließen">×</button></form><div class="form-content"><div class="eyebrow"><span class="eyebrow-dot"></span> DEINEN STEPPING STONE HINZUFÜGEN</div><h2 id="form-title">Hoffnung hat eine Geschichte.<br /><em>Erzähl uns deine.</em></h2><p>Dieses Formular dient nur der Demo-Anzeige und dem Testen. Ersetze Beispieltexte vor der Veröffentlichung durch echte Inhalte.</p><form id="story-form"><label>Dein Name<input name="author" required maxlength="48" placeholder="z. B. Beispielname" /></label><label>Nachbarschaft<select name="ortsteil" required><option value="" disabled selected>Wähle eine Nachbarschaft</option></select></label><label>Geschichtstitel<input name="title" required maxlength="80" placeholder="Beispieltitel" /></label><label>Deine Geschichte<textarea name="body" required minlength="30" maxlength="900" rows="5" placeholder="Beispieltext nur zur Anzeige und zum Testen..."></textarea></label><button class="button button-green form-submit" type="submit">Meinen Stepping Stone platzieren <span aria-hidden="true">→</span></button><p class="form-status" id="form-status" role="status"></p></form></div></dialog>
+    <script src="../../stories/berlin-locations.js" defer></script>
+    <script src="../../stories/mitte/stories.js" defer></script>
+    <script src="../../stories/friedrichshain-kreuzberg/stories.js" defer></script>
+    <script src="../../stories/pankow/stories.js" defer></script>
+    <script src="../../stories/charlottenburg-wilmersdorf/stories.js" defer></script>
+    <script src="../../stories/spandau/stories.js" defer></script>
+    <script src="../../stories/steglitz-zehlendorf/stories.js" defer></script>
+    <script src="../../stories/tempelhof-schoeneberg/stories.js" defer></script>
+    <script src="../../stories/neukoelln/stories.js" defer></script>
+    <script src="../../stories/treptow-koepenick/stories.js" defer></script>
+    <script src="../../stories/marzahn-hellersdorf/stories.js" defer></script>
+    <script src="../../stories/lichtenberg/stories.js" defer></script>
+    <script src="../../stories/reinickendorf/stories.js" defer></script>
+    <script src="entries.js" defer></script>
+    <script src="../../app.js" defer></script>
+  </body>
+</html>
