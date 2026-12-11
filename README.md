@@ -30,7 +30,7 @@ The published site URL for this repository is <https://ywp-sein.github.io/berlin
 
 ## Story storage
 
-Stories submitted through the form are saved in the current browser's `localStorage`. This is a front-end prototype, not a shared publishing system: submissions are not sent to a server and are not visible to other visitors. Add a backend or hosted content service before using this for public submissions. The bundled stories are example-only placeholders for display and testing, not real community testimonies.
+Stories submitted through the form are saved in the current browser's `localStorage`. This is a front-end prototype, not a shared publishing system: submissions are not sent to a server and are not visible to other visitors. Add a backend or hosted content service before using this for public submissions.
 
 ## Story organization
 
@@ -54,4 +54,4 @@ Add each reflection to `entries` in this shape:
 }
 ```
 
-Use a unique URL-friendly `id` and an ISO date (`YYYY-MM-DD`). Each entry needs at least one language. Add a `de` block in the same shape when you have a translation. The journal reads from earliest to latest. For a reflection tied to a map point, set `storyId` to the ID in the corresponding borough's story file. Reuse that ID for subsequent reflections on the same point. Omit `storyId` for general updates. Content becomes public through the existing GitHub Pages deployment.
+Use a unique URL-friendly `id` and an ISO date (`YYYY-MM-DD` or `YYYY-MM` when only the month is known). Each entry needs at least one language. Add a `de` block in the same shape when you have a translation. The journal reads from earliest to latest. For a reflection tied to a map point, set `storyId` to the ID in the corresponding borough's story file. Reuse that ID for subsequent reflections on the same point. Omit `storyId` for general updates. Content becomes public through the existing GitHub Pages deployment.

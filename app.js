@@ -19,9 +19,10 @@ const translations = {
     'journal.intro': 'Jeder Punkt auf der Karte ist Teil einer Geschichte, die weitergeht. Hier halte ich fest, warum ich Berlin Media begonnen habe und wie Gott mich auf diesem Weg führt.',
     'journal.testimony': 'Mein Zeugnis',
     'journal.column': 'Unterwegs in Berlin',
-    'journal.testimonyEmpty': 'Hier erzähle ich bald, wie alles angefangen hat.',
     'journal.entriesEmpty': 'Die ersten Einträge folgen.',
     'journal.follow': 'Im Journal weiterlesen',
+    'journal.openOrigin': 'Wie alles begann – weiterlesen',
+    'journal.readTime': '3 Min. Lesezeit',
     'journal.map': 'Auf der Karte ansehen',
     'journal.next': 'Nächster Eintrag zu diesem Ort',
     'nav.map': 'Karte erkunden',
@@ -42,7 +43,6 @@ const translations = {
     'map.footerLeft': 'Illustrierte Nachbarschaftskarte · nicht maßstabsgerecht',
     'map.footerRight': 'Wähle einen Bereich',
     'stories.filterAll': 'Alle Nachbarschaften',
-    'stories.sampleNote': 'Beispielgeschichten nur zur Anzeige und zum Testen. Ersetze sie vor der Veröffentlichung durch freigegebene Inhalte.',
     'stories.summaryNone': 'Keine Geschichten zum Anzeigen',
     'stories.summarySingle': '{count} Geschichte wird angezeigt',
     'stories.summaryMany': '{count} Geschichten werden angezeigt',
@@ -87,9 +87,10 @@ const translations = {
     'journal.intro': 'Each point on the map is part of an ongoing story. This is where I write about why I started Berlin Media and how God is leading me along the way.',
     'journal.testimony': 'My testimony',
     'journal.column': 'Along the way in Berlin',
-    'journal.testimonyEmpty': 'I’ll share how it all began here soon.',
     'journal.entriesEmpty': 'The first entries are coming soon.',
     'journal.follow': 'Continue in the journal',
+    'journal.openOrigin': 'Read how it started',
+    'journal.readTime': '3 min read',
     'journal.map': 'Find it on the map',
     'journal.next': 'Next entry for this place',
     'nav.map': 'Explore the map',
@@ -110,7 +111,6 @@ const translations = {
     'map.footerLeft': 'Illustrated neighborhood map · not to scale',
     'map.footerRight': 'Choose an area',
     'stories.filterAll': 'All neighborhoods',
-    'stories.sampleNote': 'The stories shown are illustrative starter examples. Replace them with community-submitted testimonies before publishing.',
     'stories.summaryNone': 'No stories to display',
     'stories.summarySingle': 'of {count} story is shown',
     'stories.summaryMany': 'of {count} stories are shown',
@@ -254,7 +254,8 @@ function applyLanguage(lang) {
   }
   if (mapLibrary) {
     updateMapLibrary();
-    renderMapPins();
+    if (document.querySelector('#read-feature').disabled) renderMapPins();
+    else selectStory(activeStoryId);
   }
   if (journalEntries) renderJournal();
 
@@ -273,21 +274,34 @@ function updateMapLibrary() {
   mapLibrary.textContent = hasDistrict ? t('map.libraryDistrict', { bezirk: activeBezirkFilter }) : t('map.library');
 }
 
+function renderScripture(scripture) {
+  if (!scripture) return '';
+  const verses = scripture.verses.map((verse, index) =>
+    `<p><sup>${index + 1}</sup> ${escapeHtml(verse)}</p>`
+  ).join('');
+  return `<figure class="journal-scripture">
+    <blockquote>${verses}</blockquote>
+    <figcaption>${escapeHtml(scripture.reference)}</figcaption>
+  </figure>`;
+}
+
 function renderJournal() {
   const testimonyLanguage = journal.testimony[activeLanguage].length
     ? activeLanguage
     : activeLanguage === 'de' ? 'en' : 'de';
   const testimony = journal.testimony[testimonyLanguage];
-  document.querySelector('#testimony-body').innerHTML = testimony.length
-    ? `<div lang="${testimonyLanguage}">${testimony.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}</div>`
-    : `<p>${t('journal.testimonyEmpty')}</p>`;
+  document.querySelector('#testimony').hidden = !testimony.length;
+  document.querySelector('#testimony-body').innerHTML =
+    `<div lang="${testimonyLanguage}">${testimony.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}</div>`;
 
   const entries = [...journal.entries].sort((a, b) => a.date.localeCompare(b.date));
-  const dateFormat = new Intl.DateTimeFormat(activeLanguage, { dateStyle: 'long', timeZone: 'UTC' });
+  const dayFormat = new Intl.DateTimeFormat(activeLanguage, { dateStyle: 'long', timeZone: 'UTC' });
+  const monthFormat = new Intl.DateTimeFormat(activeLanguage, { year: 'numeric', month: 'long', timeZone: 'UTC' });
   journalEntries.innerHTML = entries.length ? entries.map((entry, index) => {
     const language = entry[activeLanguage] ? activeLanguage : activeLanguage === 'de' ? 'en' : 'de';
-    const { title, paragraphs } = entry[language];
+    const { title, paragraphs, scripture } = entry[language];
     const story = stories.find((item) => item.id === entry.storyId);
+    const dateFormat = entry.date.length === 7 ? monthFormat : dayFormat;
     const next = story && entries.find((item, position) => position > index && item.storyId === story.id);
     return `
       <article class="journal-entry" id="journal-${escapeHtml(entry.id)}" tabindex="-1">
@@ -295,6 +309,7 @@ function renderJournal() {
         <div lang="${language}">
           <h3>${escapeHtml(title)}</h3>
           ${paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}
+          ${renderScripture(scripture)}
         </div>
         ${story ? `<a class="journal-map-link" href="${escapeHtml(new URL(`map/index.html?story=${encodeURIComponent(story.id)}`, siteRoot).href)}">${t('journal.map')} · ${escapeHtml(story.ortsteil)}</a>` : ''}
         ${next ? `<a class="journal-map-link" href="#journal-${escapeHtml(next.id)}">${t('journal.next')}</a>` : ''}
@@ -321,11 +336,37 @@ function getInitial(name) {
   return escapeHtml(name.trim().charAt(0).toUpperCase() || '?');
 }
 
+function firstJournalEntry(storyId) {
+  return journal.entries
+    .filter((entry) => entry.storyId === storyId)
+    .sort((a, b) => a.date.localeCompare(b.date))[0];
+}
+
+function journalEntryUrl(entry) {
+  const anchor = entry ? `#journal-${entry.id}` : '#journal';
+  return new URL(`about/how-it-started/index.html${anchor}`, siteRoot).href;
+}
+
+function getStoryCopy(story) {
+  if (!story.isOriginStory) return story;
+  const entry = firstJournalEntry(story.id);
+  const copy = entry?.[activeLanguage] || entry?.en || entry?.de;
+  const paragraphs = copy?.paragraphs || journal.testimony[activeLanguage];
+  return {
+    ...story,
+    title: t('nav.journal'),
+    excerpt: paragraphs[0] || '',
+    body: paragraphs.join('\n\n'),
+    scripture: copy?.scripture,
+    readTime: t('journal.readTime')
+  };
+}
+
 function renderStories() {
   const query = searchInput.value.trim().toLocaleLowerCase();
   const selectedOrtsteil = filter.value;
   document.querySelector('#clear-district').hidden = activeBezirkFilter === 'all';
-  const filtered = stories.filter((story) => {
+  const filtered = stories.map(getStoryCopy).filter((story) => {
     const ortsteilMatches = selectedOrtsteil === 'all' || story.ortsteil === selectedOrtsteil;
     const bezirkMatches = activeBezirkFilter === 'all' || story.bezirk === activeBezirkFilter;
     const queryMatches = !query || `${story.title} ${story.author} ${story.bezirk} ${story.ortsteil} ${story.excerpt}`.toLocaleLowerCase().includes(query);
@@ -362,7 +403,8 @@ function renderMapPins() {
     const x = baseX + Math.cos(angle) * radius;
     const y = baseY + Math.sin(angle) * radius;
     const selected = story.id === activeStoryId;
-    return `<g class="map-pin${selected ? ' is-selected' : ''}${story.isLocal ? ' is-new' : ''}" data-story-id="${escapeHtml(story.id)}" role="button" tabindex="0" aria-label="${escapeHtml(story.title)} in ${escapeHtml(story.ortsteil)}, ${escapeHtml(story.bezirk)}">
+    const { title } = getStoryCopy(story);
+    return `<g class="map-pin${selected ? ' is-selected' : ''}${story.isLocal ? ' is-new' : ''}" data-story-id="${escapeHtml(story.id)}" role="button" tabindex="0" aria-label="${escapeHtml(title)} in ${escapeHtml(story.ortsteil)}, ${escapeHtml(story.bezirk)}">
       <circle class="pin-shadow" cx="${x}" cy="${y + 2}" r="8" />
       <circle class="pin-ring" cx="${x}" cy="${y}" r="8" />
       <circle class="pin-dot" cx="${x}" cy="${y}" r="6" />
@@ -380,14 +422,15 @@ function selectStory(id) {
     updateMapLibrary();
   }
   activeStoryId = story.id;
+  const { title, excerpt, readTime } = getStoryCopy(story);
   document.querySelector('#feature-ortsteil').textContent = story.ortsteil.toUpperCase();
   document.querySelector('#feature-bezirk').textContent = story.bezirk.toUpperCase();
   document.querySelector('#feature-index').textContent = `${String(stories.indexOf(story) + 1).padStart(2, '0')} / ${String(stories.length).padStart(2, '0')}`;
-  document.querySelector('#feature-title').textContent = story.title;
-  document.querySelector('#feature-excerpt').textContent = story.excerpt;
+  document.querySelector('#feature-title').textContent = title;
+  document.querySelector('#feature-excerpt').textContent = excerpt;
   document.querySelector('#feature-avatar').textContent = story.author.trim().charAt(0).toUpperCase() || '?';
   document.querySelector('#feature-author').textContent = story.author;
-  document.querySelector('#feature-location').textContent = `${story.ortsteil}, ${story.bezirk} · ${story.readTime}`;
+  document.querySelector('#feature-location').textContent = `${story.ortsteil}, ${story.bezirk} · ${readTime}`;
   document.querySelector('#feature-number').textContent = String(stories.indexOf(story) + 1).padStart(2, '0');
   renderMapPins();
   document.querySelectorAll('.district').forEach((shape) => shape.classList.toggle('is-active', shape.dataset.bezirk === story.bezirk));
@@ -395,11 +438,10 @@ function selectStory(id) {
   readButton.dataset.storyId = story.id;
   readButton.disabled = false;
   const journalLink = document.querySelector('#feature-journal');
-  const firstEntry = [...journal.entries]
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .find((entry) => entry.storyId === story.id);
-  journalLink.hidden = !firstEntry;
-  if (firstEntry) journalLink.href = new URL(`about/how-it-started/index.html#journal-${firstEntry.id}`, siteRoot).href;
+  const firstEntry = firstJournalEntry(story.id);
+  journalLink.hidden = !firstEntry && !story.isOriginStory;
+  journalLink.textContent = t(story.isOriginStory ? 'journal.openOrigin' : 'journal.follow');
+  if (!journalLink.hidden) journalLink.href = journalEntryUrl(firstEntry);
   else journalLink.removeAttribute('href');
 }
 
@@ -420,12 +462,16 @@ function showEmptyBezirk(bezirkName) {
 function openStory(id) {
   const story = stories.find((item) => item.id === id);
   if (!story) return;
-  const paragraphs = story.body.split(/\n\n+/).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('');
+  const { title, body, readTime, scripture } = getStoryCopy(story);
+  const paragraphs = body.split(/\n\n+/).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('');
   document.querySelector('#dialog-content').innerHTML = `
     <div class="eyebrow"><span class="eyebrow-dot"></span> ${activeLanguage === 'de' ? 'EIN STEPPING STONE AUS' : 'A STEPPING STONE FROM'} ${escapeHtml(story.ortsteil.toUpperCase())} · ${escapeHtml(story.bezirk.toUpperCase())}</div>
-    <h2 id="dialog-title">${escapeHtml(story.title)}</h2>
-    <div class="dialog-meta">${t('story.dialog.meta', { author: story.author, readTime: story.readTime })}</div>
-    ${paragraphs}<div class="dialog-end">${t('story.dialog.footer')}</div>`;
+    <h2 id="dialog-title">${escapeHtml(title)}</h2>
+    <div class="dialog-meta">${t('story.dialog.meta', { author: story.author, readTime })}</div>
+    ${paragraphs}
+    ${renderScripture(scripture)}
+    ${story.isOriginStory ? `<a class="journal-map-link" href="${escapeHtml(journalEntryUrl(firstJournalEntry(story.id)))}">${t('journal.openOrigin')}</a>` : ''}
+    <div class="dialog-end">${t('story.dialog.footer')}</div>`;
   document.querySelector('#story-dialog').showModal();
 }
 
@@ -474,7 +520,6 @@ function addStory(event) {
 
 initializeLocations();
 applyLanguage(activeLanguage);
-if (mapPins) selectStory(activeStoryId);
 
 languageButtons.forEach((button) => {
   button.addEventListener('click', () => {
