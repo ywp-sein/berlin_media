@@ -364,3 +364,163 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .journal-scripture figcaption {
   font-weight: 600;
 }
+
+.map-layers[hidden],
+#today-map[hidden],
+#history-map[hidden] {
+  display: none;
+}
+
+.map-layers {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.map-layers > span {
+  margin-right: 8px;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.map-layers button,
+.history-story-list button {
+  min-height: 44px;
+  border: 1px solid #b4a58c;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 8px 14px;
+  font: 600 14px var(--sans);
+  cursor: pointer;
+}
+
+.map-layers button[aria-pressed="true"],
+.history-story-list button[aria-pressed="true"] {
+  border-color: #3b5747;
+  background: #3b5747;
+  color: #fff;
+}
+
+.home-history-link {
+  margin-inline-start: 16px;
+}
+
+.history-intro {
+  margin-bottom: 16px;
+}
+
+.history-intro h2,
+.history-story h3 {
+  margin: 0 0 8px;
+  font: 500 26px/1.2 var(--display);
+}
+
+.history-intro p,
+.history-story p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.history-intro .history-discovery-note {
+  max-width: 70ch;
+  margin-top: 8px;
+}
+
+.history-map-card {
+  align-self: start;
+  margin: 0;
+  padding: clamp(8px, 2vw, 18px);
+  background: #ece0c8;
+  border: 1px solid #b4a58c;
+}
+
+.history-map-image {
+  position: relative;
+  background: #ede3cf;
+}
+
+.history-map-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  opacity: .8;
+}
+
+.history-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fff9eb;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #315746;
+  background: #315746;
+}
+
+.history-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 12px;
+  color: #4a3e2e;
+  font-size: 12px;
+}
+
+.history-map-note {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  line-height: 1.55;
+}
+
+.history-caption a,
+.history-story a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.history-story-list {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.history-story-list button {
+  text-align: left;
+}
+
+.history-story {
+  padding: 20px;
+  border: 1px solid #d5c7ac;
+  background: #f2eada;
+  color: #372b20;
+}
+
+.history-story .history-place {
+  margin-bottom: 8px;
+  color: #614d3a;
+  font: 600 12px var(--mono);
+}
+
+.history-story .history-focus {
+  margin-bottom: 8px;
+  color: #614d3a;
+  font-weight: 600;
+}
+
+.history-story-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .history-map-card {
+    align-self: stretch;
+  }
+}

@@ -38,54 +38,98 @@
           <h1 data-i18n="nav.map">Karte erkunden</h1>
           <p data-i18n="map.intro">Wähle einen Punkt auf der Karte, um die Geschichte zu lesen, die dort begonnen hat. Wähle einen Bezirk, um Geschichten aus seinen Nachbarschaften zu finden.</p>
         </header>
-        <p class="map-library"><a href="../stories/index.html" id="map-library" data-i18n="map.library">Geschichten ansehen</a></p>
-        <div class="map-layout">
-          <div class="map-card">
-            <div class="map-toolbar"><div class="map-label"><span class="map-live-dot"></span> <span data-i18n="map.label">BERLINER GESCHICHTENKARTE</span> <span class="map-divider">/</span> <span id="map-count">1 GESCHICHTE</span></div><button class="map-reset" id="reset-map" aria-label="Alle Geschichten anzeigen"><span data-i18n="map.resetLabel">Ganz Berlin</span> ↗</button></div>
-            <div class="map-canvas">
-              <div class="map-water water-one"></div><div class="map-water water-two"></div>
-              <svg class="district-map" viewBox="0 0 700 560" role="img" aria-label="Illustrated map of Berlin's 12 boroughs. Select a Bezirk to see its stories.">
-                <g class="district-shapes">
-                  <path class="district" data-bezirk="Mitte" role="button" tabindex="0" aria-label="Explore Mitte" d="M279 182 330 157 354 168 402 236 366 282 307 274 269 250Z" />
-                  <path class="district" data-bezirk="Friedrichshain-Kreuzberg" role="button" tabindex="0" aria-label="Explore Friedrichshain-Kreuzberg" d="M366 282 402 236 423 275 480 299 458 349 415 367 365 341Z" />
-                  <path class="district" data-bezirk="Pankow" role="button" tabindex="0" aria-label="Explore Pankow" d="M343 75 420 52 476 102 471 166 431 202 354 168 330 120Z" />
-                  <path class="district" data-bezirk="Charlottenburg-Wilmersdorf" role="button" tabindex="0" aria-label="Explore Charlottenburg-Wilmersdorf" d="M169 174 232 150 279 182 269 250 224 283 165 236Z" />
-                  <path class="district" data-bezirk="Spandau" role="button" tabindex="0" aria-label="Explore Spandau" d="M54 177 113 141 169 174 165 236 130 282 65 276Z" />
-                  <path class="district" data-bezirk="Steglitz-Zehlendorf" role="button" tabindex="0" aria-label="Explore Steglitz-Zehlendorf" d="M115 282 165 236 224 283 248 335 224 386 162 408 105 366 82 320Z" />
-                  <path class="district" data-bezirk="Tempelhof-Schöneberg" role="button" tabindex="0" aria-label="Explore Tempelhof-Schöneberg" d="M224 283 269 250 307 274 365 341 331 389 272 405 224 386 248 335Z" />
-                  <path class="district" data-bezirk="Neukölln" role="button" tabindex="0" aria-label="Explore Neukölln" d="M331 389 365 341 415 367 439 419 405 466 345 454 272 405Z" />
-                  <path class="district" data-bezirk="Treptow-Köpenick" role="button" tabindex="0" aria-label="Explore Treptow-Köpenick" d="M458 349 480 299 535 266 571 333 564 408 512 467 439 419 415 367Z" />
-                  <path class="district" data-bezirk="Marzahn-Hellersdorf" role="button" tabindex="0" aria-label="Explore Marzahn-Hellersdorf" d="M532 190 607 178 641 227 625 307 571 333 535 266Z" />
-                  <path class="district" data-bezirk="Lichtenberg" role="button" tabindex="0" aria-label="Explore Lichtenberg" d="M431 202 471 166 532 190 535 266 480 299 423 275 402 236Z" />
-                  <path class="district" data-bezirk="Reinickendorf" role="button" tabindex="0" aria-label="Explore Reinickendorf" d="M245 45 320 55 343 107 330 157 279 182 231 150 218 102Z" />
-                </g>
-                <g class="district-names" aria-hidden="true">
-                  <text x="320" y="222">MITTE</text><text x="405" y="310"><tspan x="405">FRIEDRICHSHAIN-</tspan><tspan x="405" dy="9">KREUZBERG</tspan></text>
-                  <text x="400" y="125">PANKOW</text><text x="215" y="208"><tspan x="215">CHARLOTTENBURG-</tspan><tspan x="215" dy="9">WILMERSDORF</tspan></text>
-                  <text x="108" y="213">SPANDAU</text><text x="165" y="327"><tspan x="165">STEGLITZ-</tspan><tspan x="165" dy="9">ZEHLENDORF</tspan></text>
-                  <text x="284" y="343"><tspan x="284">TEMPELHOF-</tspan><tspan x="284" dy="9">SCHÖNEBERG</tspan></text><text x="357" y="417">NEUKÖLLN</text>
-                  <text x="505" y="386"><tspan x="505">TREPTOW-</tspan><tspan x="505" dy="9">KÖPENICK</tspan></text><text x="586" y="244"><tspan x="586">MARZAHN-</tspan><tspan x="586" dy="9">HELLERSDORF</tspan></text>
-                  <text x="472" y="238">LICHTENBERG</text><text x="280" y="108">REINICKENDORF</text>
-                </g>
-                <g class="map-roads" aria-hidden="true"><path d="M81 271 176 239 254 249 320 274 400 253 487 197M178 122 251 198 307 265 365 322 417 398M284 98 313 189 337 274 340 377 390 474M115 316 221 321 303 351 382 377 458 354" /></g>
-                <g class="map-pins" id="map-pins"></g>
-              </svg>
-              <div class="map-compass" aria-hidden="true"><span>N</span><i>↑</i></div>
-              <div class="map-key"><span class="key-stone"></span> STEPPING STONES <span class="key-count" id="key-count">1</span></div>
-            </div>
-              <div class="map-footer"><span data-i18n="map.footerLeft">Illustrierte Nachbarschaftskarte · nicht maßstabsgerecht</span><span data-i18n="map.footerRight">Wähle einen Bereich <b>→</b></span></div>
-          </div>
-          <aside class="story-feature" aria-live="polite">
-            <div class="feature-topline"><span class="feature-label">GESCHICHTE AUS <span id="feature-ortsteil">MITTE</span> · <span id="feature-bezirk">MITTE</span></span><span class="feature-index" id="feature-index">01 / 01</span></div>
-            <div class="feature-quote-mark" aria-hidden="true">“</div>
-            <h3 id="feature-title">Wie alles begann</h3>
-            <p class="feature-excerpt" id="feature-excerpt">Als Gott mir die Idee für berlinmedia zum ersten Mal aufs Herz legte, war es ein einfacher Gedanke: Was wäre, wenn wir Geschichten darüber sammeln und teilen könnten, was Gott in Berlin tut?</p>
-            <div class="feature-person"><div class="avatar" id="feature-avatar">Y</div><div><strong id="feature-author">Yuan-Wei Pi</strong><span id="feature-location">Mitte, Mitte · 3 Min. Lesezeit</span></div><span class="feature-arrow" aria-hidden="true">↗</span></div>
-            <button class="feature-link" id="read-feature">Diese Geschichte lesen <span aria-hidden="true">→</span></button>
-            <a class="feature-journal" id="feature-journal" hidden data-i18n="journal.follow">Im Journal weiterlesen</a>
-            <div class="feature-foot"><span><i></i> EIN STEPPING STONE DER HOFFNUNG</span><span id="feature-number">01</span></div>
-          </aside>
+        <div class="map-layers" role="group" aria-labelledby="map-layer-label" hidden>
+          <span id="map-layer-label" data-i18n="map.layers">Kartenansicht</span>
+          <button type="button" data-map-layer="today" aria-controls="today-map" aria-pressed="true" data-i18n="map.today">Heute</button>
+          <button type="button" data-map-layer="history" aria-controls="history-map" aria-pressed="false" data-i18n="map.history">Historische Karten</button>
         </div>
+        <div id="today-map">
+          <p class="map-library"><a href="../stories/index.html" id="map-library" data-i18n="map.library">Geschichten ansehen</a></p>
+          <div class="map-layout">
+            <div class="map-card">
+              <div class="map-toolbar"><div class="map-label"><span class="map-live-dot"></span> <span data-i18n="map.label">BERLINER GESCHICHTENKARTE</span> <span class="map-divider">/</span> <span id="map-count">1 GESCHICHTE</span></div><button class="map-reset" id="reset-map" aria-label="Alle Geschichten anzeigen"><span data-i18n="map.resetLabel">Ganz Berlin</span> ↗</button></div>
+              <div class="map-canvas">
+                <div class="map-water water-one"></div><div class="map-water water-two"></div>
+                <svg class="district-map" viewBox="0 0 700 560" role="img" aria-label="Illustrated map of Berlin's 12 boroughs. Select a Bezirk to see its stories.">
+                  <g class="district-shapes">
+                    <path class="district" data-bezirk="Mitte" role="button" tabindex="0" aria-label="Explore Mitte" d="M279 182 330 157 354 168 402 236 366 282 307 274 269 250Z" />
+                    <path class="district" data-bezirk="Friedrichshain-Kreuzberg" role="button" tabindex="0" aria-label="Explore Friedrichshain-Kreuzberg" d="M366 282 402 236 423 275 480 299 458 349 415 367 365 341Z" />
+                    <path class="district" data-bezirk="Pankow" role="button" tabindex="0" aria-label="Explore Pankow" d="M343 75 420 52 476 102 471 166 431 202 354 168 330 120Z" />
+                    <path class="district" data-bezirk="Charlottenburg-Wilmersdorf" role="button" tabindex="0" aria-label="Explore Charlottenburg-Wilmersdorf" d="M169 174 232 150 279 182 269 250 224 283 165 236Z" />
+                    <path class="district" data-bezirk="Spandau" role="button" tabindex="0" aria-label="Explore Spandau" d="M54 177 113 141 169 174 165 236 130 282 65 276Z" />
+                    <path class="district" data-bezirk="Steglitz-Zehlendorf" role="button" tabindex="0" aria-label="Explore Steglitz-Zehlendorf" d="M115 282 165 236 224 283 248 335 224 386 162 408 105 366 82 320Z" />
+                    <path class="district" data-bezirk="Tempelhof-Schöneberg" role="button" tabindex="0" aria-label="Explore Tempelhof-Schöneberg" d="M224 283 269 250 307 274 365 341 331 389 272 405 224 386 248 335Z" />
+                    <path class="district" data-bezirk="Neukölln" role="button" tabindex="0" aria-label="Explore Neukölln" d="M331 389 365 341 415 367 439 419 405 466 345 454 272 405Z" />
+                    <path class="district" data-bezirk="Treptow-Köpenick" role="button" tabindex="0" aria-label="Explore Treptow-Köpenick" d="M458 349 480 299 535 266 571 333 564 408 512 467 439 419 415 367Z" />
+                    <path class="district" data-bezirk="Marzahn-Hellersdorf" role="button" tabindex="0" aria-label="Explore Marzahn-Hellersdorf" d="M532 190 607 178 641 227 625 307 571 333 535 266Z" />
+                    <path class="district" data-bezirk="Lichtenberg" role="button" tabindex="0" aria-label="Explore Lichtenberg" d="M431 202 471 166 532 190 535 266 480 299 423 275 402 236Z" />
+                    <path class="district" data-bezirk="Reinickendorf" role="button" tabindex="0" aria-label="Explore Reinickendorf" d="M245 45 320 55 343 107 330 157 279 182 231 150 218 102Z" />
+                  </g>
+                  <g class="district-names" aria-hidden="true">
+                    <text x="320" y="222">MITTE</text><text x="405" y="310"><tspan x="405">FRIEDRICHSHAIN-</tspan><tspan x="405" dy="9">KREUZBERG</tspan></text>
+                    <text x="400" y="125">PANKOW</text><text x="215" y="208"><tspan x="215">CHARLOTTENBURG-</tspan><tspan x="215" dy="9">WILMERSDORF</tspan></text>
+                    <text x="108" y="213">SPANDAU</text><text x="165" y="327"><tspan x="165">STEGLITZ-</tspan><tspan x="165" dy="9">ZEHLENDORF</tspan></text>
+                    <text x="284" y="343"><tspan x="284">TEMPELHOF-</tspan><tspan x="284" dy="9">SCHÖNEBERG</tspan></text><text x="357" y="417">NEUKÖLLN</text>
+                    <text x="505" y="386"><tspan x="505">TREPTOW-</tspan><tspan x="505" dy="9">KÖPENICK</tspan></text><text x="586" y="244"><tspan x="586">MARZAHN-</tspan><tspan x="586" dy="9">HELLERSDORF</tspan></text>
+                    <text x="472" y="238">LICHTENBERG</text><text x="280" y="108">REINICKENDORF</text>
+                  </g>
+                  <g class="map-roads" aria-hidden="true"><path d="M81 271 176 239 254 249 320 274 400 253 487 197M178 122 251 198 307 265 365 322 417 398M284 98 313 189 337 274 340 377 390 474M115 316 221 321 303 351 382 377 458 354" /></g>
+                  <g class="map-pins" id="map-pins"></g>
+                </svg>
+                <div class="map-compass" aria-hidden="true"><span>N</span><i>↑</i></div>
+                <div class="map-key"><span class="key-stone"></span> STEPPING STONES <span class="key-count" id="key-count">1</span></div>
+              </div>
+                <div class="map-footer"><span data-i18n="map.footerLeft">Illustrierte Nachbarschaftskarte · nicht maßstabsgerecht</span><span data-i18n="map.footerRight">Wähle einen Bereich <b>→</b></span></div>
+            </div>
+            <aside class="story-feature" aria-live="polite">
+              <div class="feature-topline"><span class="feature-label">GESCHICHTE AUS <span id="feature-ortsteil">MITTE</span> · <span id="feature-bezirk">MITTE</span></span><span class="feature-index" id="feature-index">01 / 01</span></div>
+              <div class="feature-quote-mark" aria-hidden="true">“</div>
+              <h3 id="feature-title">Wie alles begann</h3>
+              <p class="feature-excerpt" id="feature-excerpt">Als Gott mir die Idee für berlinmedia zum ersten Mal aufs Herz legte, war es ein einfacher Gedanke: Was wäre, wenn wir Geschichten darüber sammeln und teilen könnten, was Gott in Berlin tut?</p>
+              <div class="feature-person"><div class="avatar" id="feature-avatar">Y</div><div><strong id="feature-author">Yuan-Wei Pi</strong><span id="feature-location">Mitte, Mitte · 3 Min. Lesezeit</span></div><span class="feature-arrow" aria-hidden="true">↗</span></div>
+              <button class="feature-link" id="read-feature">Diese Geschichte lesen <span aria-hidden="true">→</span></button>
+              <a class="feature-journal" id="feature-journal" hidden data-i18n="journal.follow">Im Journal weiterlesen</a>
+              <div class="feature-foot"><span><i></i> EIN STEPPING STONE DER HOFFNUNG</span><span id="feature-number">01</span></div>
+            </aside>
+          </div>
+        </div>
+        <section id="history-map" aria-labelledby="history-heading" hidden>
+          <header class="history-intro">
+            <h2 id="history-heading" data-i18n="history.heading">Historische Stepping Stones</h2>
+            <p data-i18n="history.intro">Wähle eine Geschichte, um den Ort auf einer Karte aus ihrer Zeit zu entdecken.</p>
+            <p class="history-discovery-note" data-i18n="history.discoveryNote">Auf der Suche nach Spuren von Gottes Wirken in Berlins Geschichte sind wir im Internet auf diese fünf Geschichten gestoßen. Jede gibt uns eine Spur, der wir weiter nachgehen können. Wir möchten die Orte besuchen, historische Quellen lesen und mit Menschen sprechen, die ihre Geschichte kennen. So hoffen wir, mehr darüber zu erfahren, was damals geschah, wie Gottes Gnade wirkte und welcher Segen von einer Generation an die nächste weitergegeben wurde. Wir glauben, dass auch das, was wir auf diesem Weg entdecken, zu einem Zeugnis werden kann.</p>
+          </header>
+          <div class="map-layout history-layout">
+            <figure class="history-map-card" id="history-map-card">
+              <div class="history-map-image">
+                <img src="berlin-1652.jpg" width="2400" height="1792" loading="lazy"
+                  alt="1652 · Johann Gregor Memhardt, Berlin und Cölln (Nachdruck von 1888, ZLB)" id="history-image" />
+                <span class="history-pin" id="history-pin" role="img"></span>
+              </div>
+              <figcaption class="history-caption">
+                <span data-i18n="history.positions">Ungefährer Standort</span>
+                <a id="history-map-source"></a>
+                <a id="history-full-map" href="berlin-1652.jpg" data-i18n="history.fullMap">Karte vergrößern ↗</a>
+                <a id="history-district-map" href="https://www.berlin.de/museum-pankow/aktuelles/ausstellungen/gegenentwuerfe/artikel.1309743.en.php"
+                  data-i18n="history.districtMap" hidden>Prenzlauer Berg 1989 · Museum Pankow ↗</a>
+                <p class="history-map-note" id="history-map-note"></p>
+              </figcaption>
+            </figure>
+            <div class="history-stories">
+              <div class="history-story-list" id="history-story-list" role="group" aria-labelledby="history-heading"></div>
+              <article class="history-story" id="history-story" aria-live="polite">
+                <p class="history-place" id="history-place"></p>
+                <h3 id="history-title"></h3>
+                <p class="history-focus" id="history-focus"></p>
+                <p id="history-body"></p>
+                <div class="history-story-links">
+                  <a id="history-source"></a>
+                  <a id="history-hymn" hidden></a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
       </section>
     </main>
 
@@ -107,6 +151,7 @@
     <script src="../stories/lichtenberg/stories.js" defer></script>
     <script src="../stories/reinickendorf/stories.js" defer></script>
     <script src="../about/how-it-started/entries.js" defer></script>
+    <script src="history.js" defer></script>
     <script src="../app.js" defer></script>
   </body>
 </html>

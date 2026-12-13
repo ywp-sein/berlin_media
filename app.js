@@ -3,6 +3,15 @@ const bezirke = window.BERLIN_BEZIRKE || [];
 const initialStories = window.BERLIN_STORIES || [];
 const translations = {
   de: {
+    'map.layers': 'Kartenansicht',
+    'map.today': 'Heute',
+    'history.heading': 'Historische Stepping Stones',
+    'history.intro': 'Wähle eine Geschichte, um den Ort auf einer Karte aus ihrer Zeit zu entdecken.',
+    'history.discoveryNote': 'Auf der Suche nach Spuren von Gottes Wirken in Berlins Geschichte sind wir im Internet auf diese fünf Geschichten gestoßen. Jede gibt uns eine Spur, der wir weiter nachgehen können. Wir möchten die Orte besuchen, historische Quellen lesen und mit Menschen sprechen, die ihre Geschichte kennen. So hoffen wir, mehr darüber zu erfahren, was damals geschah, wie Gottes Gnade wirkte und welcher Segen von einer Generation an die nächste weitergegeben wurde. Wir glauben, dass auch das, was wir auf diesem Weg entdecken, zu einem Zeugnis werden kann.',
+    'history.positions': 'Ungefährer Standort',
+    'history.districtMap': 'Prenzlauer Berg 1989 · Museum Pankow ↗',
+    'history.fullMap': 'Karte vergrößern ↗',
+    'map.history': 'Historische Karten',
     'map.intro': 'Wähle einen Punkt auf der Karte, um die Geschichte zu lesen, die dort begonnen hat. Wähle einen Bezirk, um Geschichten aus seinen Nachbarschaften zu finden.',
     'stories.intro': 'Hier sammeln wir Berliner Geschichten von Hoffnung, Begegnung und Neuanfang. Suche nach einer Geschichte oder wähle eine Nachbarschaft, um zu erfahren, was Menschen dort erlebt haben.',
     'about.intro': 'Berlin Media sammelt Geschichten von Hoffnung, Begegnung und Neuanfang aus Berliner Nachbarschaften. Uns interessiert, wie Menschen Gottes Wirken im Alltag wahrnehmen und welche Geschichten sie darüber erzählen.',
@@ -71,6 +80,15 @@ const translations = {
     'footer.credit': 'ERSTELLT MIT HOFFNUNG IN BERLIN <b>✳</b> © 2026'
   },
   en: {
+    'map.layers': 'Map view',
+    'map.today': 'Today',
+    'history.heading': 'Historical stepping stones',
+    'history.intro': 'Choose a story to see its location on a map of Berlin from around that time.',
+    'history.discoveryNote': 'When we began looking online for traces of God’s work in Berlin’s past, we came across these five stories. Each one gives us a lead to follow. We want to visit the places where they happened, read historical records, and talk with people who know their history. As we learn more about what happened, we hope to see how God’s grace was at work and what blessings were passed from one generation to the next. We believe that what we discover along the way can itself become a testimony.',
+    'history.positions': 'Approximate location',
+    'history.districtMap': 'Prenzlauer Berg 1989 · Museum Pankow ↗',
+    'history.fullMap': 'View full-size map ↗',
+    'map.history': 'Historical maps',
     'map.intro': 'Choose a pin to read the story that began there. Select a borough to find stories from its neighborhoods.',
     'stories.intro': 'We gather stories of hope, connection, and new beginnings across Berlin. Search for a story or choose a neighborhood to read what people have experienced there.',
     'about.intro': 'Berlin Media gathers stories of hope, connection, and new beginnings from neighborhoods across the city. We’re interested in how people see God at work in everyday life and the stories they tell about it.',
@@ -258,6 +276,7 @@ function applyLanguage(lang) {
     else selectStory(activeStoryId);
   }
   if (journalEntries) renderJournal();
+  historicalMap?.setLanguage(lang);
 
   languageButtons.forEach((button) => {
     const isActive = button.dataset.lang === lang;
@@ -510,6 +529,7 @@ function addStory(event) {
     document.querySelector('#form-status').textContent = '';
     if (mapPins) {
       if (journalEntries) renderJournal();
+      historicalMap?.showToday();
       selectStory(story.id);
       document.querySelector('#map').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
@@ -518,6 +538,7 @@ function addStory(event) {
   }, 950);
 }
 
+const historicalMap = typeof initializeHistoricalMap === 'function' ? initializeHistoricalMap() : null;
 initializeLocations();
 applyLanguage(activeLanguage);
 
