@@ -3,6 +3,21 @@ const bezirke = window.BERLIN_BEZIRKE || [];
 const initialStories = window.BERLIN_STORIES || [];
 const translations = {
   de: {
+    'form.eyebrow': 'DEINEN STEPPING STONE HINZUFÜGEN',
+    'form.heading': 'Hoffnung hat eine Geschichte.',
+    'form.headingPrompt': 'Erzähl uns deine.',
+    'form.name': 'Dein Name',
+    'form.neighborhood': 'Nachbarschaft',
+    'form.neighborhoodPrompt': 'Wähle eine Nachbarschaft',
+    'form.storyTitle': 'Geschichtstitel',
+    'form.storyBody': 'Deine Geschichte',
+    'form.submit': 'Meinen Stepping Stone platzieren',
+    'form.close': 'Schließen',
+    'form.namePlaceholder': 'z. B. Beispielname',
+    'form.titlePlaceholder': 'Beispieltitel',
+    'form.bodyPlaceholder': 'Beispieltext nur zur Anzeige und zum Testen...',
+    'form.prototypeNotice': 'Dies ist ein Prototyp. Über dieses Formular kannst du derzeit keine Geschichte senden.',
+    'form.contactInstead': 'Wenn du deine Geschichte teilen möchtest, nutze bitte unsere Kontaktseite.',
     'nav.contact': 'Kontakt',
     'page.contact': 'Kontakt | Berlin Media',
     'contact.intro': 'Wir ernten Geschichten aus ganz Berlin, von damals bis heute. Wir wünschen uns Frieden für diese Stadt und suchen nach Gottes Spuren in ihr.',
@@ -85,6 +100,21 @@ const translations = {
     'footer.credit': 'ERSTELLT MIT HOFFNUNG IN BERLIN <b>✳</b> © 2026'
   },
   en: {
+    'form.eyebrow': 'ADD YOUR STEPPING STONE',
+    'form.heading': 'Hope has a story.',
+    'form.headingPrompt': 'Tell us yours.',
+    'form.name': 'Your name',
+    'form.neighborhood': 'Neighborhood',
+    'form.neighborhoodPrompt': 'Choose a neighborhood',
+    'form.storyTitle': 'Story title',
+    'form.storyBody': 'Your story',
+    'form.submit': 'Place my stepping stone',
+    'form.close': 'Close',
+    'form.namePlaceholder': 'e.g. Alex',
+    'form.titlePlaceholder': 'Example title',
+    'form.bodyPlaceholder': 'Sample text for testing the prototype…',
+    'form.prototypeNotice': 'This is a prototype. You can’t submit a story through this form at the moment.',
+    'form.contactInstead': 'To share your story, please use our Contact page for now.',
     'nav.contact': 'Contact',
     'page.contact': 'Contact | Berlin Media',
     'contact.intro': 'We’re harvesting stories from across Berlin, from the past to the present. We seek peace for this city and look for God’s fingerprints in it.',
@@ -268,6 +298,11 @@ function applyLanguage(lang) {
     if (!text) return;
     element.innerHTML = text;
   });
+
+  form.querySelectorAll('[data-i18n-placeholder]').forEach((field) => {
+    field.placeholder = t(field.dataset.i18nPlaceholder);
+  });
+  document.querySelector('#form-dialog .dialog-close').setAttribute('aria-label', t('form.close'));
 
   document.querySelectorAll('[data-member-language]').forEach((bio) => {
     bio.hidden = bio.dataset.memberLanguage !== lang;
