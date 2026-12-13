@@ -3,6 +3,11 @@ const bezirke = window.BERLIN_BEZIRKE || [];
 const initialStories = window.BERLIN_STORIES || [];
 const translations = {
   de: {
+    'nav.contact': 'Kontakt',
+    'page.contact': 'Kontakt | Berlin Media',
+    'contact.intro': 'Wir ernten Geschichten aus ganz Berlin, von damals bis heute. Wir wünschen uns Frieden für diese Stadt und suchen nach Gottes Spuren in ihr.',
+    'contact.invite': 'Wir möchten von Menschen hören, die Gottes Treue im Laufe ihres Lebens erfahren haben und erzählen möchten, was sie damals und heute erlebt haben. Wenn du Teil dieser Reise sein möchtest, schreib uns gern.',
+    'contact.prayer': 'Bete mit uns für Berlin, für die Menschen in dieser Stadt und dafür, dass Gottes Wille hier geschieht.',
     'map.layers': 'Kartenansicht',
     'map.today': 'Heute',
     'history.heading': 'Historische Stepping Stones',
@@ -80,6 +85,11 @@ const translations = {
     'footer.credit': 'ERSTELLT MIT HOFFNUNG IN BERLIN <b>✳</b> © 2026'
   },
   en: {
+    'nav.contact': 'Contact',
+    'page.contact': 'Contact | Berlin Media',
+    'contact.intro': 'We’re harvesting stories from across Berlin, from the past to the present. We seek peace for this city and look for God’s fingerprints in it.',
+    'contact.invite': 'We’d love to hear from people who have experienced God’s faithfulness throughout their lives and want to share what they’ve seen, then and now. If you’d like to be part of this journey, please get in touch.',
+    'contact.prayer': 'Please join us in praying for Berlin, for the people of this city, and that God’s will be done here.',
     'map.layers': 'Map view',
     'map.today': 'Today',
     'history.heading': 'Historical stepping stones',

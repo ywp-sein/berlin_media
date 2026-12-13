@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html app.js styles.css _site/
-          cp -R map stories about _site/
+          cp -R map stories about contact _site/
           touch _site/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

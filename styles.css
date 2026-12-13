@@ -524,3 +524,28 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
     align-self: stretch;
   }
 }
+
+.contact-page {
+  padding-block: 60px 92px;
+}
+
+.contact-page .page-intro p {
+  max-width: 62ch;
+}
+
+.contact-details {
+  max-width: 62ch;
+  line-height: 1.65;
+}
+
+.contact-details a {
+  color: var(--green-dark);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 680px) {
+  .contact-page {
+    padding-block: 40px 67px;
+  }
+}
