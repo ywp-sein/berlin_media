@@ -12,21 +12,40 @@ const historicalStones = [
         en: 'Memhardt drew this plan five years before Gerhardt began serving at the Nikolaikirche. The church is marked G in the legend. The scan shows the colored reprint from 1888.'
       }
     },
-    source: 'https://www.gedenktafeln-in-berlin.de/gedenktafeln/detail/paul-gerhardt/194',
-    hymn: 'https://en.wikipedia.org/wiki/Befiehl_du_deine_Wege',
+    source: 'https://paul-gerhardt-verein.de/paul-gerhardt-zentrum/',
+    written: '2026-12',
+    hasLyrics: true,
+    links: [
+      { href: 'https://www.rbb-online.de/doku/k-l/lieder-fuer-die-hoffnung.html', de: 'rbb-Doku „Lieder für die Hoffnung“', en: 'rbb documentary “Lieder für die Hoffnung”' },
+      { href: 'https://www.stadtmuseum.de/museum/museum-nikolaikirche', de: 'Museum Nikolaikirche in Berlin', en: 'Visit the Nikolaikirche museum in Berlin' },
+      { href: 'https://www.spreewald.de/aktivitaeten-karte/wandern/wandertouren/tagestouren/paul-gerhardt-weg', de: 'Paul-Gerhardt-Weg von Berlin nach Lübben', en: 'Paul-Gerhardt-Weg walking route from Berlin to Lübben' },
+      { href: 'https://de.wikipedia.org/wiki/Befiehl_du_deine_Wege', de: '„Befiehl du deine Wege“ auf Wikipedia', en: '“Befiehl du deine Wege” on Wikipedia (German)' }
+    ],
     de: {
-      title: 'Paul Gerhardt und „Befiehl du deine Wege“',
+      title: '„Befiehl du deine Wege“ – Paul Gerhardt',
       focus: 'Glaube im Leid',
-      body: '1657 kam der lutherische Pfarrer und Liederdichter Paul Gerhardt als Diakon an die Berliner Nikolaikirche. Sein Lied „Befiehl du deine Wege“ war bereits 1653 in einem Berliner Gesangbuch erschienen. Es greift Psalm 37,5 auf und lädt dazu ein, Gott den eigenen Weg und das anzuvertrauen, was das Herz bedrückt. Gerhardt verlor 1666 sein Berliner Amt nach einem Konflikt um das kurfürstliche Toleranzedikt. Sein Lied gibt dem Vertrauen auf Gott auch in Zeiten der Ungewissheit eine Sprache.',
-      sourceLabel: 'Berliner Gedenktafel für Paul Gerhardt',
-      hymnLabel: 'Über das Lied „Befiehl du deine Wege“'
+      date: 'Geschrieben im Dezember 2026',
+      body: `Am 27. Mai dieses Jahres jährte sich Paul Gerhardts Tod zum 350. Mal. Wenn ich über sein Leben lese, frage ich mich immer wieder, wie aus dem, was ein einzelner Mensch erlebt, ein Lied entstehen kann, das eine ganze Gemeinde singt.
+
+Eine erste Antwort fand ich an der Nikolaikirche in Berlin-Mitte. Dort war Johann Crüger Kantor. Er vertonte Gedichte von Gerhardt und nahm 1647 die ersten seiner Lieder in sein Gesangbuch auf. Zehn Jahre später kam Gerhardt selbst als Diakon an die Nikolaikirche. Nun predigte er in derselben Kirche, in der Crüger den Gesang leitete.
+
+Mich beschäftigt besonders „Befiehl du deine Wege“. Das Lied erschien 1653 in Berlin. Liest man die Anfangswörter der zwölf Strophen der Reihe nach, ergeben sie den Wortlaut von Psalm 37,5. Ich stelle mir vor, wie eine Gemeinde diesen einen Satz miteinander singt, Wort für Wort, über zwölf Strophen hinweg.
+
+1666 verlor Gerhardt im Streit um das Toleranzedikt des Kurfürsten sein Berliner Amt. Seit ich das weiß, höre ich die Bitte, Gott den eigenen Weg anzuvertrauen, anders. Und jetzt würde ich gern ein Stück des Paul-Gerhardt-Wegs gehen.`,
+      sourceLabel: 'Paul-Gerhardt-Zentrum in Lübben'
     },
     en: {
-      title: 'Paul Gerhardt and “Befiehl du deine Wege”',
+      title: '“Befiehl du deine Wege” – Paul Gerhardt',
       focus: 'Faith through suffering',
-      body: 'In 1657, Lutheran pastor and hymn writer Paul Gerhardt began serving at Berlin’s Nikolaikirche. His hymn “Befiehl du deine Wege” had already appeared in a Berlin hymnal in 1653. Drawing on Psalm 37:5, it invites people to entrust their path and whatever weighs on their hearts to God. Gerhardt lost his Berlin post in 1666 after a dispute over the elector’s edict of toleration. His hymn gives people words for trusting God in times of uncertainty.',
-      sourceLabel: 'Berlin’s memorial plaque for Paul Gerhardt',
-      hymnLabel: 'About the hymn “Befiehl du deine Wege”'
+      date: 'Written in December 2026',
+      body: `May 27 this year marked 350 years since Paul Gerhardt died. As I read about his life, I keep wondering how one person’s experiences can be forged into a hymn that a whole congregation can sing.
+
+I found part of the answer at the Nikolaikirche in Berlin’s Mitte district. Johann Crüger, the church’s cantor, set Gerhardt’s poems to music and published the first of his hymns in his 1647 hymnal. Ten years later, Gerhardt joined him at the Nikolaikirche as a deacon. He was now preaching in the very church where his collaborator led the music.
+
+One hymn in particular stays with me. “Befiehl du deine Wege” appeared in Berlin in 1653. Read the opening words of each of its twelve verses in order and you’ll find the words of Psalm 37:5. I like to imagine a congregation singing that one sentence together, a word at a time, across all twelve verses.
+
+In 1666, Gerhardt lost his Berlin post in a dispute over the elector’s edict of toleration. Knowing that, I hear his invitation to entrust our path to God differently. Now I’d like to walk a stretch of the Paul-Gerhardt-Weg.`,
+      sourceLabel: 'Paul-Gerhardt-Zentrum in Lübben'
     }
   },
   {
@@ -157,16 +176,86 @@ function initializeHistoricalMap() {
   const title = panel.querySelector('#history-title');
   const body = panel.querySelector('#history-body');
   const focus = panel.querySelector('#history-focus');
-  const hymn = panel.querySelector('#history-hymn');
+  const links = panel.querySelector('.history-story-links');
   const source = panel.querySelector('#history-source');
   let selected = 0;
   let language = 'de';
+
+  const more = panel.querySelector('#history-more');
+  const rest = panel.querySelector('#history-rest');
+  const continuation = panel.querySelector('#history-continuation');
+  const card = panel.querySelector('#history-map-card');
+  const article = panel.querySelector('#history-story');
+  let expandedStory = null;
+
+  function fitPreview() {
+    const intro = body.querySelector('p');
+    if (!intro || !rest.hidden || !card.offsetHeight) return;
+    const mapBottom = card.getBoundingClientRect().bottom;
+    const stacked = list.getBoundingClientRect().top >= mapBottom;
+    const available = mapBottom - article.getBoundingClientRect().bottom + intro.offsetHeight;
+    const lines = Math.floor(available / parseFloat(getComputedStyle(intro).lineHeight));
+    intro.style.webkitLineClamp = stacked ? 'none' : String(Math.max(2, lines));
+  }
+
+  function expandStory(expanded) {
+    rest.hidden = !expanded;
+    more.setAttribute('aria-expanded', String(expanded));
+    more.textContent = language === 'de'
+      ? (expanded ? 'Weniger anzeigen ↑' : 'Weiterlesen ↓')
+      : (expanded ? 'Show less ↑' : 'Read more ↓');
+    body.classList.toggle('history-preview', !expanded);
+    fitPreview();
+  }
+
+  more.addEventListener('click', () => {
+    expandedStory = rest.hidden ? selected : null;
+    expandStory(rest.hidden);
+  });
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(fitPreview);
+    observer.observe(card);
+    observer.observe(list);
+  }
+
+  const switcher = panel.querySelector('.hymn-switch');
+  const [mapButton, lyricsButton] = switcher.querySelectorAll('button');
+  const page = panel.querySelector('.hymn-page');
+  const verses = page.querySelectorAll('.hymn-verses p');
+  const [previous, next] = page.querySelectorAll('button');
+  const counter = page.querySelector('.hymn-controls span');
+  let verse = 0;
+
+  function showVerse(index) {
+    verse = index;
+    verses.forEach((element, i) => { element.hidden = i !== verse; });
+    counter.textContent = `${verse + 1} / ${verses.length}`;
+    previous.disabled = verse === 0;
+    next.disabled = verse === verses.length - 1;
+  }
+
+  function showLyrics(open) {
+    page.hidden = !open;
+    panel.querySelector('.history-map-image').hidden = open;
+    panel.querySelector('.history-caption').hidden = open;
+    mapButton.setAttribute('aria-pressed', String(!open));
+    lyricsButton.setAttribute('aria-pressed', String(open));
+  }
+
+  mapButton.addEventListener('click', () => showLyrics(false));
+  lyricsButton.addEventListener('click', () => showLyrics(true));
+  previous.addEventListener('click', () => showVerse(verse - 1));
+  next.addEventListener('click', () => showVerse(verse + 1));
+  showVerse(0);
 
   const buttons = historicalStones.map((stone, index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-controls', 'history-story history-map-card');
     button.addEventListener('click', () => {
+      showLyrics(false);
+      if (selected !== index) showVerse(0);
+      if (selected !== index) expandedStory = null;
       selected = index;
       render();
     });
@@ -182,6 +271,7 @@ function initializeHistoricalMap() {
     });
 
     const stone = historicalStones[selected];
+    switcher.hidden = !stone.hasLyrics;
     const map = stone.map;
     const filename = `berlin-${map.year}.jpg`;
     if (image.getAttribute('src') !== filename) {
@@ -202,12 +292,29 @@ function initializeHistoricalMap() {
     const copy = stone[language];
     place.textContent = `${stone.year} · ${stone.place}`;
     title.textContent = copy.title;
-    body.textContent = copy.body;
+    body.replaceChildren();
+    if (stone.written) {
+      const date = document.createElement('time');
+      date.dateTime = stone.written;
+      date.textContent = copy.date;
+      body.append(date);
+    }
+    continuation.replaceChildren();
+    const paragraphs = copy.body.split('\n\n');
+    for (const [index, paragraph] of paragraphs.entries()) {
+      const p = document.createElement('p');
+      p.textContent = paragraph;
+      (index === 0 ? body : continuation).append(p);
+    }
+    more.hidden = paragraphs.length === 1;
+    expandStory(more.hidden || expandedStory === selected);
     focus.textContent = copy.focus;
-    hymn.hidden = !stone.hymn;
-    if (stone.hymn) {
-      hymn.href = stone.hymn;
-      hymn.textContent = `${copy.hymnLabel} ↗`;
+    links.replaceChildren(source);
+    for (const link of stone.links || []) {
+      const anchor = document.createElement('a');
+      anchor.href = link.href;
+      anchor.textContent = `${link[language]} ↗`;
+      links.append(anchor);
     }
     source.href = stone.source;
     source.textContent = `${copy.sourceLabel} ↗`;
